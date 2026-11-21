@@ -1,6 +1,6 @@
 use chrono::NaiveDate;
 use domain_services::diary::{DiaryTagInner, DiaryWithTags};
-use entities::{diaries_diary::DiaryStatus, diaries_diarytag, user_relations_userrelation::UserRelationId};
+use entities::{diaries_diary::DiaryStatus, diaries_diarytag};
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
@@ -39,19 +39,4 @@ impl From<DiaryWithTags> for DiaryVisible {
             tags: value.tags.iter().map(|tag| tag.into()).collect(),
         }
     }
-}
-
-#[derive(Deserialize, Debug, Serialize, Clone)]
-pub struct CreateDiaryRequest {
-    pub user_relation_id: UserRelationId,
-    pub entry: String,
-    pub date: NaiveDate,
-    pub tag_ids: Vec<Uuid>,
-}
-
-#[derive(Deserialize, Debug, Serialize, Clone)]
-pub struct UpdateDiaryRequest {
-    pub entry: String,
-    pub date: NaiveDate,
-    pub tag_ids: Vec<Uuid>,
 }

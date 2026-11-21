@@ -1367,8 +1367,6 @@ dependencies = [
 name = "diary"
 version = "0.1.0"
 dependencies = [
- "actix-web",
- "base",
  "chrono",
  "common",
  "domain_services",
@@ -3833,13 +3831,13 @@ dependencies = [
  "actix-web",
  "base",
  "chrono",
- "diary",
  "diary_tag",
  "futures",
  "ticket",
  "tracing",
  "user",
  "user_relation",
+ "web_adapters",
  "web_push_subscription",
 ]
 
@@ -4318,7 +4316,6 @@ dependencies = [
  "base",
  "chrono",
  "common",
- "diary",
  "diary_tag",
  "ece",
  "entities",
@@ -4334,6 +4331,7 @@ dependencies = [
  "user",
  "user_relation",
  "uuid",
+ "web_adapters",
 ]
 
 [[package]]
@@ -4968,6 +4966,20 @@ checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
+]
+
+[[package]]
+name = "web_adapters"
+version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "base",
+ "chrono",
+ "common",
+ "diary",
+ "entities",
+ "serde",
+ "uuid",
 ]
 
 [[package]]

@@ -14,6 +14,7 @@ members = [
     "src/diary",
     "src/diary_tag",
     "src/web_push_subscription",
+    "src/web_adapters",
     "src/server",
     "src/test_helpers",
     "tests",

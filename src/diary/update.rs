@@ -1,10 +1,11 @@
+use chrono::NaiveDate;
 use common::db::Db;
 use domain_services::diary::{DiaryService, DiaryServiceError, DiaryServiceMutation, DiaryUpdateParams};
 use entities::users_user;
 use thiserror::Error;
 use uuid::Uuid;
 
-use crate::{DiaryVisible, UpdateDiaryRequest};
+use crate::types::DiaryVisible;
 
 #[derive(Debug, Error)]
 pub enum DiaryUpdateError {
@@ -23,6 +24,12 @@ impl From<DiaryServiceError> for DiaryUpdateError {
             _ => Self::InternalServerError(e.to_string()),
         }
     }
+}
+
+pub struct UpdateDiaryRequest {
+    pub entry: String,
+    pub date: NaiveDate,
+    pub tag_ids: Vec<Uuid>,
 }
 
 #[tracing::instrument(
@@ -52,5 +59,5 @@ pub async fn update_diary<'a>(
         })
         .await?;
 
-    Ok(DiaryVisible::from(diary))
+    Ok(diary.into())
 }

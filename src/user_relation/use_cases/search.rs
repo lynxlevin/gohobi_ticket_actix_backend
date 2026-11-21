@@ -2,8 +2,8 @@ use domain_services::ticket::TicketService;
 use futures::join;
 
 use crate::{SearchRequest, SearchResponse};
-use common::db::Db;
 use base::errors::use_case_errors::UseCaseError;
+use common::db::Db;
 use db_adapters::user_relation::UserRelationQuery;
 use diary::list::{list_diary, DiaryListError, ListDiaryQueryParam};
 use entities::{user_relations_userrelation::UserRelationId, users_user};
@@ -71,9 +71,13 @@ pub async fn search(
         receiving_tickets: receiving_tickets_res
             .map_err(|_| UseCaseError::InternalServerError)?
             .tickets,
-        diaries: diaries_res.map_err(|e| match e {
-            DiaryListError::UserRelationNotFound() => UseCaseError::NotFound,
-            DiaryListError::InternalServerError(_) => UseCaseError::InternalServerError,
-        })?,
+        diaries: diaries_res
+            .map_err(|e| match e {
+                DiaryListError::UserRelationNotFound() => UseCaseError::NotFound,
+                DiaryListError::InternalServerError(_) => UseCaseError::InternalServerError,
+            })?
+            .into_iter()
+            .map(|d| d.into())
+            .collect(),
     })
 }

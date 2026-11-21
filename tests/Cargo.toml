@@ -14,9 +14,9 @@ base = { path = "../src/base" }
 user = { path = "../src/user" }
 user_relation = { path = "../src/user_relation" }
 ticket = { path = "../src/ticket" }
-diary = { path = "../src/diary" }
 diary_tag = { path = "../src/diary_tag" }
 server = { path = "../src/server" }
+web_adapters = { path = "../src/web_adapters" }
 test_helpers = { path = "../src/test_helpers" }
 
 actix-session.workspace = true

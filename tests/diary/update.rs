@@ -1,6 +1,5 @@
 use actix_web::{http, test, HttpMessage};
 use chrono::{Days, Duration, Utc};
-use diary::{DiaryTag, DiaryVisible, UpdateDiaryRequest};
 use entities::{
     diaries_diary::{self, DiaryStatus},
     diaries_diarytagrelation, user_relations_userrelation,
@@ -9,6 +8,7 @@ use sea_orm::{
     ActiveModelTrait, ColumnTrait, DbErr, DeriveColumn, EntityTrait, EnumIter, QueryFilter, QuerySelect,
 };
 use uuid::Uuid;
+use web_adapters::diary::{DiaryTag, DiaryVisible, UpdateDiaryRequest};
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory::{self, *};

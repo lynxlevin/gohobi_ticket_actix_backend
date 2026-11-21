@@ -1,0 +1,19 @@
+[package]
+name = "web_adapters"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "web_adapters"
+path = "lib.rs"
+
+[dependencies]
+entities = { path = "../entities" }
+common = { path = "../common", features = ["db"] }
+base = { path = "../base" }
+diary = { path = "../diary" }
+
+actix-web.workspace = true
+chrono.workspace = true
+serde.workspace = true
+uuid.workspace = true

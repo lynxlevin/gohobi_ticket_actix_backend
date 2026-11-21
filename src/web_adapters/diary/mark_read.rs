@@ -3,13 +3,13 @@ use actix_web::{
     web::{Data, Path, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_401, response_404, response_500};
+use common::db::Db;
 use entities::users_user;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::use_cases::mark_read::{mark_diary_read, DiaryMarkReadError};
+use diary::mark_read::{mark_diary_read, DiaryMarkReadError};
 
 #[derive(Deserialize, Serialize, Debug)]
 struct PathParam {

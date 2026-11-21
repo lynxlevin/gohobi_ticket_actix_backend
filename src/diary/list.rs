@@ -5,7 +5,7 @@ use entities::{user_relations_userrelation::UserRelationId, users_user};
 use serde::Deserialize;
 use thiserror::Error;
 
-use crate::DiaryVisible;
+use crate::types::DiaryVisible;
 
 #[derive(Debug, Error)]
 pub enum DiaryListError {

@@ -1,9 +1,9 @@
-use actix_web::web::{scope, ServiceConfig};
-
 mod create;
 mod list;
 mod mark_read;
 mod update;
+
+use actix_web::web::{scope, ServiceConfig};
 
 pub fn diary_routes(cfg: &mut ServiceConfig) {
     cfg.service(
@@ -14,3 +14,7 @@ pub fn diary_routes(cfg: &mut ServiceConfig) {
             .service(mark_read::mark_diary_read_endpoint),
     );
 }
+
+pub use create::CreateDiaryRequest;
+pub use diary::types::*;
+pub use update::UpdateDiaryRequest;

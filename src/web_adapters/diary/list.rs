@@ -3,14 +3,11 @@ use actix_web::{
     web::{Data, Query, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_401, response_404, response_500};
+use common::db::Db;
 use entities::users_user;
 
-use crate::{
-    list::{DiaryListError, ListDiaryQueryParam},
-    use_cases::list::list_diary,
-};
+use diary::list::{list_diary, DiaryListError, ListDiaryQueryParam};
 
 #[get("/")]
 async fn list_diary_endpoint(

@@ -1,9 +1,11 @@
+use chrono::NaiveDate;
 use common::db::Db;
 use domain_services::diary::{DiaryCreateParams, DiaryService, DiaryServiceError, DiaryServiceMutation};
-use entities::users_user;
+use entities::{user_relations_userrelation::UserRelationId, users_user};
 use thiserror::Error;
+use uuid::Uuid;
 
-use crate::{CreateDiaryRequest, DiaryVisible};
+use crate::types::DiaryVisible;
 
 #[derive(Debug, Error)]
 pub enum DiaryCreateError {
@@ -19,6 +21,13 @@ impl From<DiaryServiceError> for DiaryCreateError {
             _ => Self::InternalServerError(e.to_string()),
         }
     }
+}
+
+pub struct CreateDiaryRequest {
+    pub user_relation_id: UserRelationId,
+    pub entry: String,
+    pub date: NaiveDate,
+    pub tag_ids: Vec<Uuid>,
 }
 
 #[tracing::instrument(
