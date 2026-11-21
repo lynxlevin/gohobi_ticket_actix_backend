@@ -1,5 +1,5 @@
 use chrono::NaiveDate;
-pub use diary::types::{DiaryTag, DiaryVisible};
+pub use diary::response_types::{DiaryTag, DiaryVisible};
 use entities::user_relations_userrelation::UserRelationId;
 use serde::{Deserialize, Serialize};
 use ticket::TicketVisible;

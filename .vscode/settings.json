@@ -19,6 +19,7 @@
     "ecdh",
     "ecdsap256",
     "encryptor",
+    "getrandom",
     "gohobi",
     "hkdf",
     "hmac",
@@ -26,11 +27,14 @@
     "keypair",
     "referer",
     "reqwest",
+    "rustls",
     "serde",
+    "sqlx",
     "thiserror",
     "typenum",
     "urlencoding",
     "useragent",
-    "userrelation"
+    "userrelation",
+    "webpki"
   ]
 }

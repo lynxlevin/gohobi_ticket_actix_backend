@@ -4,7 +4,7 @@ use entities::users_user::UserId;
 use thiserror::Error;
 use uuid::Uuid;
 
-use crate::DiaryTagVisibleWithDiaryCount;
+use crate::response_types::GetDiaryTagResponse;
 
 #[derive(Debug, Error)]
 pub enum DiaryTagGetError {
@@ -33,7 +33,7 @@ pub async fn get_diary_tag(
     user_id: UserId,
     db: &Db,
     diary_tag_id: Uuid,
-) -> Result<DiaryTagVisibleWithDiaryCount, DiaryTagGetError> {
+) -> Result<GetDiaryTagResponse, DiaryTagGetError> {
     let diary_tag_service = DiaryTagService::init(db);
     let tag = diary_tag_service
         .get_with_diary_count(user_id, diary_tag_id)

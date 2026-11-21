@@ -1,33 +1,33 @@
 use actix_web::{
-    delete,
+    get,
     web::{Data, Path, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_401, response_404, response_500};
+use common::db::Db;
 use entities::users_user;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use crate::use_cases::delete::{delete_diary_tag, DiaryTagDeleteError};
+use diary_tag::get::{get_diary_tag, DiaryTagGetError};
 
 #[derive(Deserialize, Serialize, Debug)]
 struct PathParam {
     diary_tag_id: Uuid,
 }
 
-#[delete("/{diary_tag_id}/")]
-async fn delete_diary_tag_endpoint(
+#[get("/{diary_tag_id}/")]
+async fn get_diary_tag_endpoint(
     db: Data<Db>,
     user: Option<ReqData<users_user::Model>>,
     path_param: Path<PathParam>,
 ) -> HttpResponse {
     match user {
-        Some(user) => match delete_diary_tag(user.into_inner().id, &db, path_param.diary_tag_id).await {
-            Ok(_) => HttpResponse::NoContent().finish(),
+        Some(user) => match get_diary_tag(user.into_inner().id, &db, path_param.diary_tag_id).await {
+            Ok(tag) => HttpResponse::Ok().json(tag),
             Err(e) => match e {
-                DiaryTagDeleteError::DiaryTagNotFound() => response_404(e),
-                _ => response_500(e),
+                DiaryTagGetError::DiaryTagNotFound() => response_404(e),
+                DiaryTagGetError::InternalServerError(_) => response_500(e),
             },
         },
         None => response_401(),

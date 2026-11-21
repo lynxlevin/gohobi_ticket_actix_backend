@@ -8,12 +8,10 @@ name = "diary_tag"
 path = "lib.rs"
 
 [dependencies]
-entities = { path = "../entities" }
-common = { path = "../common", features = ["db"] }
-base = { path = "../base" }
-domain_services = { path = "../domain_services" }
+entities = { path = "../../entities" }
+common = { path = "../../common", features = ["db"] }
+domain_services = { path = "../../domain_services" }
 
-actix-web.workspace = true
 serde.workspace = true
 thiserror.workspace = true
 tracing.workspace = true

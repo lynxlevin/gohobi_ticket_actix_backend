@@ -1,10 +1,10 @@
 use actix_web::{http, test, HttpMessage};
-use diary_tag::{
-    BulkUpdateDiaryTagInput, BulkUpdateDiaryTagItem, BulkUpdateDiaryTagRequest, BulkUpdateDiaryTagResponse,
-};
 use entities::{diaries_diarytag, user_relations_userrelation::UserRelationId};
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder};
 use test_helpers::factory::{self, *};
+use web_adapters::diary_tag::{
+    BulkUpdateDiaryTagInput, BulkUpdateDiaryTagItem, BulkUpdateDiaryTagRequest, BulkUpdateDiaryTagResponse,
+};
 
 use crate::utils::{init_app, Connections};
 

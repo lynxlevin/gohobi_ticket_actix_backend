@@ -12,6 +12,7 @@ entities = { path = "../entities" }
 common = { path = "../common", features = ["db"] }
 base = { path = "../base" }
 diary = { path = "../use_cases/diary" }
+diary_tag = { path = "../use_cases/diary_tag" }
 
 actix-web.workspace = true
 chrono.workspace = true

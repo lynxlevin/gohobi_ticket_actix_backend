@@ -3,7 +3,7 @@ use domain_services::diary_tag::{DiaryTagService, DiaryTagServiceError, DiaryTag
 use entities::{user_relations_userrelation::UserRelationId, users_user::UserId};
 use thiserror::Error;
 
-use crate::types::ListDiaryTagsResponse;
+use crate::response_types::ListDiaryTagsResponse;
 
 #[derive(Debug, Error)]
 pub enum DiaryTagListError {
@@ -21,20 +21,24 @@ impl From<DiaryTagServiceError> for DiaryTagListError {
     }
 }
 
+pub struct ListDiaryTagsQuery {
+    pub user_relation_id: UserRelationId,
+}
+
 #[tracing::instrument(
     fields(
         user_id = user_id.to_string(),
-        user_relation_id = user_relation_id.to_string(),
+        query.user_relation_id = query.user_relation_id.to_string(),
     ),
     skip_all
 )]
 pub async fn list_diary_tags<'a>(
     user_id: UserId,
-    user_relation_id: UserRelationId,
+    query: ListDiaryTagsQuery,
     db: &Db,
 ) -> Result<ListDiaryTagsResponse, DiaryTagListError> {
     let diary_tag_service = DiaryTagService::init(&db);
-    let tags = diary_tag_service.list(user_id, user_relation_id).await?;
+    let tags = diary_tag_service.list(user_id, query.user_relation_id).await?;
 
     Ok(ListDiaryTagsResponse { diary_tags: tags.into_iter().map(|tag| tag.into()).collect() })
 }

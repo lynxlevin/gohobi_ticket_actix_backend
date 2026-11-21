@@ -1,4 +1,4 @@
-pub mod types;
+pub mod response_types;
 
 pub mod create;
 pub mod list;

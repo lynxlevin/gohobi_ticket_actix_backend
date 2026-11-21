@@ -2,10 +2,11 @@ use std::collections::HashSet;
 
 use common::db::Db;
 use domain_services::diary_tag::{DiaryTagInput, DiaryTagService, DiaryTagServiceError, DiaryTagServiceMutation};
-use entities::users_user;
+use entities::{user_relations_userrelation::UserRelationId, users_user};
 use thiserror::Error;
+use uuid::Uuid;
 
-use crate::{BulkUpdateDiaryTagItem, BulkUpdateDiaryTagRequest, BulkUpdateDiaryTagResponse};
+use crate::response_types::{BulkUpdateDiaryTagItem, BulkUpdateDiaryTagResponse};
 
 #[derive(Debug, Error)]
 pub enum DiaryTagBulkUpdateError {
@@ -23,6 +24,16 @@ impl From<DiaryTagServiceError> for DiaryTagBulkUpdateError {
             _ => Self::InternalServerError(e.to_string()),
         }
     }
+}
+
+pub struct BulkUpdateDiaryTagRequest {
+    pub diary_tags: Vec<BulkUpdateDiaryTagInput>,
+    pub user_relation_id: UserRelationId,
+}
+pub struct BulkUpdateDiaryTagInput {
+    pub id: Option<Uuid>,
+    pub text: String,
+    pub sort_no: i32,
 }
 
 #[tracing::instrument(

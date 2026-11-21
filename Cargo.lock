@@ -1381,8 +1381,6 @@ dependencies = [
 name = "diary_tag"
 version = "0.1.0"
 dependencies = [
- "actix-web",
- "base",
  "common",
  "domain_services",
  "entities",
@@ -3831,7 +3829,6 @@ dependencies = [
  "actix-web",
  "base",
  "chrono",
- "diary_tag",
  "futures",
  "ticket",
  "tracing",
@@ -4316,7 +4313,6 @@ dependencies = [
  "base",
  "chrono",
  "common",
- "diary_tag",
  "ece",
  "entities",
  "env_logger",
@@ -4977,6 +4973,7 @@ dependencies = [
  "chrono",
  "common",
  "diary",
+ "diary_tag",
  "entities",
  "serde",
  "uuid",
