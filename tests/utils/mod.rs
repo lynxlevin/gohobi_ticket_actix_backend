@@ -11,8 +11,8 @@ use actix_web::{
 use common::{
     db::{get_db_connection, Db},
     redis::init_redis_pool,
-    settings::{get_test_settings, types::Settings},
 };
+use base::settings::{get_test_settings, types::Settings};
 use sea_orm::DbErr;
 use server::{get_preps_for_redis_session_store, get_routes, setup_session_middleware_builder, AuthenticateUser};
 

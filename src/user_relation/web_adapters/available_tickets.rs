@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::{
+use base::errors::{
     error_responses::{response_401, response_404, response_500},
     use_case_errors::UseCaseError,
 };
@@ -20,7 +20,9 @@ struct PathParam {
     user_relation_id: UserRelationId,
 }
 
-#[tracing::instrument(skip(db, user))]
+#[tracing::instrument(skip(
+    db, user
+))]
 #[get("/{user_relation_id}/available_tickets/")]
 async fn available_tickets_endpoint(
     db: Data<Db>,

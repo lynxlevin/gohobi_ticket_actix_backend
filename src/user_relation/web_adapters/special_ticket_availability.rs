@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::error_responses::{response_400, response_401, response_404, response_500};
+use base::errors::error_responses::{response_400, response_401, response_404, response_500};
 use db_adapters::user_relation::UserRelationQuery;
 use domain_services::ticket::TicketService;
 use entities::{user_relations_userrelation::UserRelationId, users_user};
@@ -22,7 +22,9 @@ struct PathParam {
     user_relation_id: UserRelationId,
 }
 
-#[tracing::instrument(skip(db, user))]
+#[tracing::instrument(skip(
+    db, user
+))]
 #[get("/{user_relation_id}/special_ticket_availability/")]
 async fn special_ticket_availability_endpoint(
     db: Data<Db>,

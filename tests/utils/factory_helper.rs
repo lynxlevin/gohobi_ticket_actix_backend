@@ -1,8 +1,8 @@
 use common::{
     db::Db,
     factory::{self, WebPushSubscriptionFactory},
-    settings::types::Settings,
 };
+use base::settings::types::Settings;
 use ece::EcKeyComponents;
 use entities::users_user::UserId;
 use sea_orm::{ActiveModelTrait, DbErr};

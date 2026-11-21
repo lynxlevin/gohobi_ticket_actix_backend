@@ -102,7 +102,8 @@ mod tests {
     use actix_web::test;
     use sea_orm::prelude::ActiveModelTrait;
 
-    use common::{db::get_db_connection, factory, settings::get_test_settings};
+    use common::{db::get_db_connection, factory};
+    use base::settings::get_test_settings;
     use entities::users_user;
 
     #[actix_web::test]

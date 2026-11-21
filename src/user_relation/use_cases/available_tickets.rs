@@ -1,5 +1,5 @@
 use crate::{AvailableTicketsOldest, AvailableTicketsResponse};
-use common::errors::use_case_errors::UseCaseError;
+use base::errors::use_case_errors::UseCaseError;
 use db_adapters::user_relation::UserRelationQuery;
 use domain_services::ticket::{TicketService, TicketServiceQuery};
 use entities::{user_relations_userrelation::UserRelationId, users_user};

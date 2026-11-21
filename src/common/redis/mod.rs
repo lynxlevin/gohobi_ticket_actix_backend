@@ -1,6 +1,6 @@
 use deadpool_redis::{Config, CreatePoolError, Pool, Runtime};
 
-use crate::settings::types::Settings;
+use base::settings::types::Settings;
 
 pub async fn init_redis_pool(settings: &Settings) -> Result<Pool, CreatePoolError> {
     let redis_url = &settings.redis.url;

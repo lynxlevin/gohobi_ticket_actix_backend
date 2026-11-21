@@ -28,8 +28,8 @@ mod tests {
     use common::{
         db::get_db_connection,
         factory::{self, *},
-        settings::get_test_settings,
     };
+    use base::settings::get_test_settings;
     use sea_orm::{DbErr, EntityTrait};
 
     use crate::constants::ARGON2_START_WORD;

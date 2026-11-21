@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::error_responses::{response_401, response_500};
+use base::errors::error_responses::{response_401, response_500};
 use db_adapters::user_relation::UserRelationQuery;
 use entities::users_user;
 

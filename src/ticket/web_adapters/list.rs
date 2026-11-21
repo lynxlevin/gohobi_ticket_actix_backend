@@ -5,7 +5,7 @@ use actix_web::{
 };
 use chrono::NaiveDate;
 use common::db::Db;
-use common::errors::error_responses::{response_401, response_500};
+use base::errors::error_responses::{response_401, response_500};
 use domain_services::ticket::TicketService;
 use entities::{user_relations_userrelation::UserRelationId, users_user};
 use serde::Deserialize;

@@ -8,7 +8,8 @@ name = "domain_services"
 path = "lib.rs"
 
 [dependencies]
-common = { path = "../common", features = ["db", "factory", "settings"]}
+common = { path = "../common", features = ["db", "factory"]}
+base = { path = "../base" }
 entities = { path = "../entities" }
 
 aes-gcm.workspace = true

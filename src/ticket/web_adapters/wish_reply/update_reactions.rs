@@ -3,8 +3,8 @@ use actix_web::{
     web::{Data, Json, Path, ReqData},
     HttpResponse,
 };
-use common::errors::error_responses::{response_400, response_401, response_500};
-use common::{db::Db, errors::error_responses::response_404};
+use common::db::Db;
+use base::errors::error_responses::{response_400, response_401, response_404, response_500};
 use entities::users_user;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;

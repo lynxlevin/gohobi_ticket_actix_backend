@@ -3,10 +3,8 @@ use actix_web::{
     web::{Data, Path, Query, ReqData},
     HttpResponse,
 };
-use common::{
-    db::Db,
-    errors::error_responses::{response_400, response_401, response_404, response_500},
-};
+use common::db::Db;
+use base::errors::error_responses::{response_400, response_401, response_404, response_500};
 use entities::{user_relations_userrelation::UserRelationId, users_user};
 use serde::{Deserialize, Serialize};
 

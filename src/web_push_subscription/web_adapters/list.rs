@@ -3,16 +3,16 @@ use actix_web::{
     web::{Data, ReqData},
     HttpResponse,
 };
-use common::{
-    db::Db,
-    errors::error_responses::{response_401, response_500},
-};
+use common::db::Db;
+use base::errors::error_responses::{response_401, response_500};
 use db_adapters::web_push_subscription::WebPushSubscriptionQuery;
 use entities::users_user;
 
 use crate::use_cases::list::list_web_push_subscription;
 
-#[tracing::instrument(skip(db, user))]
+#[tracing::instrument(skip(
+    db, user
+))]
 #[get("")]
 pub async fn list_web_push_subscription_endpoint(
     db: Data<Db>,

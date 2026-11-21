@@ -1,4 +1,3 @@
-use crate::settings::types::Settings;
 use aes_gcm::{
     aead::{
         consts::{B0, B1},
@@ -10,6 +9,7 @@ use aes_gcm::{
     },
     Aes256Gcm, AesGcm, KeyInit,
 };
+use base::settings::types::Settings;
 use base64::{engine::general_purpose, Engine};
 
 fn get_cipher_and_nonce(

@@ -4,10 +4,8 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::{
-    errors::error_responses::{response_401, response_404, response_500},
-    settings::types::Settings,
-};
+use base::errors::error_responses::{response_401, response_404, response_500};
+use base::settings::types::Settings;
 use domain_services::{web_push::WebPushService, wish_reply::WishReplyService};
 use entities::users_user;
 use serde::{Deserialize, Serialize};

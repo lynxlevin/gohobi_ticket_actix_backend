@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::error_responses::{response_401, response_403, response_404, response_500};
+use base::errors::error_responses::{response_401, response_403, response_404, response_500};
 use domain_services::ticket::TicketService;
 use entities::{tickets_ticket::TicketId, users_user};
 use serde::{Deserialize, Serialize};

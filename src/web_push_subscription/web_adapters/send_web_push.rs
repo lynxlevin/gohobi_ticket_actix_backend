@@ -3,8 +3,8 @@ use actix_web::{
     web::{Data, Json, ReqData},
     HttpResponse,
 };
-use common::{
-    db::Db,
+use common::db::Db;
+use base::{
     errors::{
         error_responses::{response_401, response_404, response_500},
         use_case_errors::UseCaseError,

@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::error_responses::{response_400, response_401, response_404, response_500};
+use base::errors::error_responses::{response_400, response_401, response_404, response_500};
 use entities::users_user;
 
 use crate::{

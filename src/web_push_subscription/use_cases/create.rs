@@ -1,4 +1,6 @@
-use common::{db::encrypt_and_encode, errors::use_case_errors::UseCaseError, settings::types::Settings};
+use common::db::encrypt_and_encode;
+use base::errors::use_case_errors::UseCaseError;
+use base::settings::types::Settings;
 use db_adapters::web_push_subscription::{types::CreateWebPushSubscriptionParams, WebPushSubscriptionMutation};
 use entities::users_user;
 

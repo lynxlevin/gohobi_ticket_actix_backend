@@ -7,7 +7,7 @@ use jwt_simple::{
 use std::collections::BTreeMap;
 use thiserror::Error;
 
-use common::settings::types::Settings;
+use base::settings::types::Settings;
 
 #[derive(Debug, Error)]
 pub enum VapidSignatureBuilderError {
@@ -76,7 +76,7 @@ impl VapidSignatureBuilder {
 mod tests {
     use super::*;
     use base64::prelude::BASE64_URL_SAFE_NO_PAD;
-    use common::settings::get_test_settings;
+    use base::settings::get_test_settings;
     use jwt_simple::claims::{Audiences, NoCustomClaims};
 
     #[test]

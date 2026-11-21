@@ -5,7 +5,7 @@ use actix_session::{
     storage::RedisSessionStore,
 };
 use actix_web::{cookie, web::scope, Scope};
-use common::settings::types::Settings;
+use base::settings::types::Settings;
 use diary::diary_routes;
 use diary_tag::diary_tag_routes;
 use ticket::{ticket_routes, wish_reply_routes, wish_routes};

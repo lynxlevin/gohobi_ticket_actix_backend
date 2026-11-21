@@ -1,5 +1,5 @@
 use crate::types::WishReplyResponse;
-use common::settings::types::Settings;
+use base::settings::types::Settings;
 use domain_services::{
     web_push::{Message, MessageType, WebPushResult, WebPushService},
     wish_reply::{CreateWishReplyParams, WishReplyService, WishReplyServiceError, WishReplyServiceMutation},

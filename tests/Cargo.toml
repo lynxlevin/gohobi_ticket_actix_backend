@@ -9,7 +9,8 @@ path = "lib.rs"
 
 [dependencies]
 entities = { path = "../src/entities" }
-common = { path = "../src/common", features = ["db", "redis", "settings", "factory"] }
+common = { path = "../src/common", features = ["db", "redis", "factory"] }
+base = { path = "../src/base" }
 user = { path = "../src/user" }
 user_relation = { path = "../src/user_relation" }
 ticket = { path = "../src/ticket" }

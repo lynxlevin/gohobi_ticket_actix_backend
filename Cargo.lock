@@ -672,6 +672,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base"
+version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "dotenvy",
+ "serde",
+ "tracing",
+]
+
+[[package]]
 name = "base16ct"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -959,16 +969,13 @@ dependencies = [
 name = "common"
 version = "0.1.0"
 dependencies = [
- "actix-web",
  "aes-gcm 0.10.3",
+ "base",
  "base64 0.22.1",
  "chrono",
  "deadpool-redis",
- "dotenvy",
  "entities",
  "sea-orm",
- "serde",
- "tracing",
  "uuid",
 ]
 
@@ -1233,6 +1240,7 @@ name = "db_adapters"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "entities",
@@ -1361,6 +1369,7 @@ name = "diary"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "domain_services",
@@ -1376,6 +1385,7 @@ name = "diary_tag"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "common",
  "domain_services",
  "entities",
@@ -1425,6 +1435,7 @@ name = "domain_services"
 version = "0.1.0"
 dependencies = [
  "aes-gcm 0.10.3",
+ "base",
  "base64 0.22.1",
  "chrono",
  "common",
@@ -1850,6 +1861,7 @@ version = "0.1.0"
 dependencies = [
  "actix-session",
  "actix-web",
+ "base",
  "common",
  "entities",
  "server",
@@ -3819,8 +3831,8 @@ version = "0.1.0"
 dependencies = [
  "actix-session",
  "actix-web",
+ "base",
  "chrono",
- "common",
  "diary",
  "diary_tag",
  "futures",
@@ -4290,6 +4302,7 @@ dependencies = [
  "actix-http",
  "actix-session",
  "actix-web",
+ "base",
  "chrono",
  "common",
  "diary",
@@ -4343,6 +4356,7 @@ name = "ticket"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "domain_services",
@@ -4748,6 +4762,7 @@ dependencies = [
  "actix-session",
  "actix-web",
  "argon2",
+ "base",
  "base64 0.22.1",
  "common",
  "deadpool-redis",
@@ -4765,6 +4780,7 @@ name = "user_relation"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "db_adapters",
@@ -4944,6 +4960,7 @@ name = "web_push_subscription"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "common",
  "db_adapters",
  "domain_services",

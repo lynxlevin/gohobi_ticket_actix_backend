@@ -4,6 +4,7 @@ members = [
     ".",
     "src/gohobi_ticket",
     "src/entities",
+    "src/base",
     "src/common",
     "src/db_adapters",
     "src/domain_services",

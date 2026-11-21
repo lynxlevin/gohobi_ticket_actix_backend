@@ -12,7 +12,8 @@ name = "init_test_db"
 path = "init_test_db.rs"
 
 [dependencies]
-common = { path = "../common", features = ["db", "redis", "settings"] }
+common = { path = "../common", features = ["db", "redis"] }
+base = { path = "../base" }
 entities = { path = "../entities" }
 server = { path = "../server" }
 

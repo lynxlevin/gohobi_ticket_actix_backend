@@ -8,7 +8,7 @@ name = "server"
 path = "lib.rs"
 
 [dependencies]
-common = { path = "../common", features = ["settings"] }
+base = { path = "../base" }
 user = { path = "../user" }
 user_relation = { path = "../user_relation" }
 ticket = { path = "../ticket" }

@@ -4,7 +4,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::errors::error_responses::{response_401, response_404, response_500};
+use base::errors::error_responses::{response_401, response_404, response_500};
 use entities::users_user;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;

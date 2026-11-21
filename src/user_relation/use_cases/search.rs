@@ -2,7 +2,8 @@ use domain_services::ticket::TicketService;
 use futures::join;
 
 use crate::{SearchRequest, SearchResponse};
-use common::{db::Db, errors::use_case_errors::UseCaseError};
+use common::db::Db;
+use base::errors::use_case_errors::UseCaseError;
 use db_adapters::user_relation::UserRelationQuery;
 use diary::list::{list_diary, DiaryListError, ListDiaryQueryParam};
 use entities::{user_relations_userrelation::UserRelationId, users_user};

@@ -16,6 +16,7 @@ sea-orm.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
-common = { path = "../common", features = ["factory", "settings"]}
+common = { path = "../common", features = ["factory"]}
+base = { path = "../base" }
 
 actix-web.workspace = true

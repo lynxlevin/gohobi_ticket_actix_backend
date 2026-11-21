@@ -1,4 +1,4 @@
-use common::errors::use_case_errors::UseCaseError;
+use base::errors::use_case_errors::UseCaseError;
 use db_adapters::web_push_subscription::{WebPushSubscriptionMutation, WebPushSubscriptionQuery};
 use entities::users_user;
 

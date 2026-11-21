@@ -1,4 +1,4 @@
-use common::{errors::use_case_errors::UseCaseError, settings::types::Settings};
+use base::{errors::use_case_errors::UseCaseError, settings::types::Settings};
 use domain_services::{
     web_push::{Message, MessageType, WebPushService, WebPushServiceError},
     wish::{WishService, WishServiceError, WishServiceQuery},
