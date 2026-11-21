@@ -8,9 +8,9 @@ name = "diary"
 path = "lib.rs"
 
 [dependencies]
-entities = { path = "../entities" }
-common = { path = "../common", features = ["db"] }
-domain_services = { path = "../domain_services" }
+entities = { path = "../../entities" }
+common = { path = "../../common", features = ["db"] }
+domain_services = { path = "../../domain_services" }
 
 chrono.workspace = true
 serde.workspace = true

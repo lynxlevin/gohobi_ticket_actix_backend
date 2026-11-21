@@ -11,7 +11,7 @@ members = [
     "src/user",
     "src/user_relation",
     "src/ticket",
-    "src/diary",
+    "src/use_cases/diary",
     "src/diary_tag",
     "src/web_push_subscription",
     "src/web_adapters",
