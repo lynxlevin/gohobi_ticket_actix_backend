@@ -972,11 +972,9 @@ dependencies = [
  "aes-gcm 0.10.3",
  "base",
  "base64 0.22.1",
- "chrono",
  "deadpool-redis",
  "entities",
  "sea-orm",
- "uuid",
 ]
 
 [[package]]
@@ -4301,12 +4299,10 @@ dependencies = [
 name = "test_helpers"
 version = "0.1.0"
 dependencies = [
- "aes-gcm 0.10.3",
  "base",
  "base64 0.22.1",
  "chrono",
  "common",
- "deadpool-redis",
  "entities",
  "sea-orm",
  "uuid",

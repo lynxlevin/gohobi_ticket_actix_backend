@@ -13,13 +13,10 @@ entities = { path = "../entities", optional = true }
 
 aes-gcm = { workspace = true, optional = true }
 base64 = { workspace = true, optional = true }
-chrono = { workspace = true, optional = true }
 deadpool-redis = { workspace = true, optional = true }
 sea-orm = { workspace = true, optional = true }
-uuid = { workspace = true, optional = true }
 
 
 [features]
 db = ["dep:sea-orm", "base", "dep:aes-gcm", "dep:base64"]
-factory = ["dep:entities", "dep:sea-orm", "dep:uuid", "dep:chrono", "dep:base64"]
 redis = ["dep:deadpool-redis", "base"]

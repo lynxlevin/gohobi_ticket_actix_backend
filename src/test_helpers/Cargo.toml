@@ -12,10 +12,8 @@ base = { path = "../base" }
 common = { path = "../common", features = ["db"] }
 entities = { path = "../entities" }
 
-aes-gcm.workspace = true
 base64.workspace = true
 chrono.workspace = true
-deadpool-redis.workspace = true
 sea-orm.workspace = true
 uuid.workspace = true
 
