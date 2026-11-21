@@ -1,0 +1,20 @@
+[package]
+name = "wish_reply"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "wish_reply"
+path = "lib.rs"
+
+[dependencies]
+entities = { path = "../../entities" }
+common = { path = "../../common", features = ["db"] }
+domain_services = { path = "../../domain_services" }
+
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+mockito.workspace = true

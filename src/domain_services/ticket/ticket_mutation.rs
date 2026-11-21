@@ -12,14 +12,12 @@ use sea_orm::{
     IntoActiveModel, JoinType::LeftJoin, Order, PaginatorTrait, QueryFilter, QueryOrder, QuerySelect,
     RelationTrait, Set, TransactionTrait,
 };
-use serde::{Deserialize, Serialize};
 
 use crate::ticket::{
     TicketService,
     TicketServiceError::{self},
 };
 
-#[derive(Deserialize, Debug, Serialize, Clone)]
 pub struct CreateTicketParams {
     pub gift_date: NaiveDate,
     pub description: String,
@@ -28,7 +26,6 @@ pub struct CreateTicketParams {
     pub is_draft: bool,
 }
 
-#[derive(Deserialize, Debug, Serialize, Clone, Default)]
 pub struct UpdateTicketParams {
     pub description: String,
     pub publish: bool,

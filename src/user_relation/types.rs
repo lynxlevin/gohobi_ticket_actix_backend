@@ -2,7 +2,7 @@ use chrono::NaiveDate;
 pub use diary::response_types::{DiaryTag, DiaryVisible};
 use entities::user_relations_userrelation::UserRelationId;
 use serde::{Deserialize, Serialize};
-use ticket::TicketVisible;
+use ticket::response_types::TicketVisible;
 
 #[derive(Deserialize, Debug, Serialize, PartialEq)]
 pub struct ListUserRelationsResponse {

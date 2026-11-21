@@ -3,7 +3,7 @@ use base::errors::use_case_errors::UseCaseError;
 use db_adapters::user_relation::UserRelationQuery;
 use domain_services::ticket::{TicketService, TicketServiceQuery};
 use entities::{user_relations_userrelation::UserRelationId, users_user};
-use ticket::TicketVisible;
+use ticket::response_types::TicketVisible;
 
 pub async fn available_tickets(
     user: users_user::Model,

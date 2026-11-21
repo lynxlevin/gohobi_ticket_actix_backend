@@ -6,11 +6,10 @@ use actix_session::{
 };
 use actix_web::{cookie, web::scope, Scope};
 use base::settings::types::Settings;
-use ticket::{ticket_routes, wish_reply_routes, wish_routes};
 pub use user::auth_middleware::AuthenticateUser;
 use user::auth_routes;
 use user_relation::user_relation_routes;
-use web_adapters::routes::{diary_routes, diary_tag_routes};
+use web_adapters::routes::{diary_routes, diary_tag_routes, ticket_routes, wish_reply_routes, wish_routes};
 use web_push_subscription::web_push_subscription_routes;
 
 pub use request_logger::RequestLogger;

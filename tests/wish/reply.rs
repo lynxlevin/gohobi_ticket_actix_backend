@@ -5,8 +5,8 @@ use actix_web::{
 };
 use entities::{user_relations_userrelation::UserRelationId, wish_reply};
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter};
-use ticket::WishReplyRequest;
 use uuid::Uuid;
+use web_adapters::wish::WishReplyRequest;
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory;
@@ -65,8 +65,9 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 
 mod web_push_message {
     use actix_http::Uri;
+    use domain_services::web_push::{Message, MessageType, WebPushResult};
     use ece;
-    use ticket::{Message, MessageType, WebPushResult, WishReplyResponse};
+    use web_adapters::wish::WishReplyResponse;
 
     use crate::utils::factory_helper::register_web_push_subscription;
 

@@ -1,7 +1,7 @@
 use actix_web::{http, test, HttpMessage};
 use entities::tickets_ticket::TicketStatus;
 use sea_orm::{ActiveModelTrait, DbErr};
-use ticket::{ListTicketResponse, TicketVisible};
+use web_adapters::ticket::{ListTicketResponse, TicketVisible};
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory::{self, *};

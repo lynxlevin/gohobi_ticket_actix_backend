@@ -6,8 +6,8 @@ use actix_web::{
 use chrono::{Days, Utc};
 use entities::user_relations_userrelation::UserRelationId;
 use sea_orm::{ActiveModelTrait, DbErr};
-use ticket::WishVisibleWithReplies;
 use uuid::Uuid;
+use web_adapters::wish::WishVisibleWithReplies;
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory::{self, *};

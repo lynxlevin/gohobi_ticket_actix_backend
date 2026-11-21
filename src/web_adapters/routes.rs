@@ -19,3 +19,32 @@ pub fn diary_tag_routes(cfg: &mut ServiceConfig) {
             .service(crate::diary_tag::delete::delete_diary_tag_endpoint),
     );
 }
+
+pub fn ticket_routes(cfg: &mut ServiceConfig) {
+    cfg.service(
+        scope("/tickets")
+            .service(crate::ticket::list::list_tickets_endpoint)
+            .service(crate::ticket::create::create_ticket_endpoint)
+            .service(crate::ticket::update::update_ticket_endpoint)
+            .service(crate::ticket::read::read_ticket_endpoint)
+            .service(crate::ticket::make_wish::make_wish_endpoint)
+            .service(crate::ticket::delete::delete_ticket_endpoint),
+    );
+}
+
+pub fn wish_routes(cfg: &mut ServiceConfig) {
+    cfg.service(
+        scope("/{user_relation_id}/wish")
+            .service(crate::wish::list::list_wishes_endpoint)
+            .service(crate::wish::get::get_wish_endpoint)
+            .service(crate::wish::update_reactions::update_wish_reactions_endpoint)
+            .service(crate::wish::reply::wish_reply_endpoint),
+    );
+}
+
+pub fn wish_reply_routes(cfg: &mut ServiceConfig) {
+    cfg.service(
+        scope("/{user_relation_id}/wish_replies")
+            .service(crate::wish_reply::update_reactions::update_wish_reply_reactions_endpoint),
+    );
+}

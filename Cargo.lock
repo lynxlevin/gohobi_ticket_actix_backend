@@ -3830,7 +3830,6 @@ dependencies = [
  "base",
  "chrono",
  "futures",
- "ticket",
  "tracing",
  "user",
  "user_relation",
@@ -4313,6 +4312,7 @@ dependencies = [
  "base",
  "chrono",
  "common",
+ "domain_services",
  "ece",
  "entities",
  "env_logger",
@@ -4322,7 +4322,6 @@ dependencies = [
  "serde_json",
  "server",
  "test_helpers",
- "ticket",
  "urlencoding",
  "user",
  "user_relation",
@@ -4363,7 +4362,6 @@ dependencies = [
 name = "ticket"
 version = "0.1.0"
 dependencies = [
- "actix-web",
  "base",
  "chrono",
  "common",
@@ -4974,9 +4972,13 @@ dependencies = [
  "common",
  "diary",
  "diary_tag",
+ "domain_services",
  "entities",
  "serde",
+ "ticket",
  "uuid",
+ "wish",
+ "wish_reply",
 ]
 
 [[package]]
@@ -5163,6 +5165,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "wish"
+version = "0.1.0"
+dependencies = [
+ "base",
+ "chrono",
+ "common",
+ "domain_services",
+ "entities",
+ "mockito",
+ "serde",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "wish_reply"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "domain_services",
+ "entities",
+ "mockito",
+ "thiserror",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]

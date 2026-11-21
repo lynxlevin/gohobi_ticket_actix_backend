@@ -5,8 +5,8 @@ use actix_web::{
 };
 use entities::{user_relations_userrelation::UserRelationId, wish_reply};
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
-use ticket::UpdateWishReplyReactionRequest;
 use uuid::Uuid;
+use web_adapters::wish_reply::UpdateWishReplyReactionRequest;
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory::{self, *};

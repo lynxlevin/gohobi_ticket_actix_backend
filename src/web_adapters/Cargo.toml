@@ -11,8 +11,12 @@ path = "lib.rs"
 entities = { path = "../entities" }
 common = { path = "../common", features = ["db"] }
 base = { path = "../base" }
+ticket = { path = "../use_cases/ticket" }
+wish = { path = "../use_cases/wish" }
+wish_reply = { path = "../use_cases/wish_reply" }
 diary = { path = "../use_cases/diary" }
 diary_tag = { path = "../use_cases/diary_tag" }
+domain_services = { path = "../domain_services" }
 
 actix-web.workspace = true
 chrono.workspace = true

@@ -11,7 +11,6 @@ path = "lib.rs"
 base = { path = "../base" }
 user = { path = "../user" }
 user_relation = { path = "../user_relation" }
-ticket = { path = "../ticket" }
 web_push_subscription = { path = "../web_push_subscription" }
 web_adapters = { path = "../web_adapters" }
 

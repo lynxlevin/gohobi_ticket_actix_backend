@@ -1,8 +1,8 @@
 use actix_http::Uri;
 use actix_web::{http, test, HttpMessage};
+use domain_services::web_push::{Message, MessageType};
 use sea_orm::{ActiveModelTrait, DbErr};
 use serde::Serialize;
-use ticket::{Message, MessageType};
 
 use crate::utils::{factory_helper::register_web_push_subscription, init_app, Connections};
 use test_helpers::factory::{self, WishReplyFactory};
