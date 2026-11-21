@@ -25,4 +25,4 @@ sha2.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
-common = { path = "../common", features = ["factory"] }
+test_helpers = { path = "../test_helpers" }

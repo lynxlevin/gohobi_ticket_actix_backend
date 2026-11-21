@@ -9,7 +9,7 @@ use ticket::UpdateWishReplyReactionRequest;
 use uuid::Uuid;
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 fn get_uri(user_relation_id: UserRelationId, wish_reply_id: Uuid) -> String {
     format!("/api/user_relations/{user_relation_id}/wish_replies/{wish_reply_id}/reactions/")

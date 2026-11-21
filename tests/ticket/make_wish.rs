@@ -4,7 +4,7 @@ use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
 use ticket::{MakeWishParams, MakeWishRequest, MakeWishResponse, WebPushResult};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path_no_web_push() -> Result<(), DbErr> {

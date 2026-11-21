@@ -8,7 +8,7 @@ use entities::{
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

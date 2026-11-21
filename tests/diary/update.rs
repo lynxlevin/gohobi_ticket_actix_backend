@@ -11,7 +11,7 @@ use sea_orm::{
 use uuid::Uuid;
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[derive(DeriveColumn, Copy, Debug, Clone, EnumIter)]
 enum TagLinkTagId {

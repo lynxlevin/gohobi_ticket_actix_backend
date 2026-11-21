@@ -1245,6 +1245,7 @@ dependencies = [
  "common",
  "entities",
  "sea-orm",
+ "test_helpers",
  "uuid",
 ]
 
@@ -1450,6 +1451,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "test_helpers",
  "thiserror",
  "uuid",
 ]
@@ -4296,6 +4298,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "test_helpers"
+version = "0.1.0"
+dependencies = [
+ "aes-gcm 0.10.3",
+ "base",
+ "base64 0.22.1",
+ "chrono",
+ "common",
+ "deadpool-redis",
+ "entities",
+ "sea-orm",
+ "uuid",
+]
+
+[[package]]
 name = "tests"
 version = "0.1.0"
 dependencies = [
@@ -4315,6 +4332,7 @@ dependencies = [
  "serde",
  "serde_json",
  "server",
+ "test_helpers",
  "ticket",
  "urlencoding",
  "user",
@@ -4772,6 +4790,7 @@ dependencies = [
  "sea-orm",
  "serde",
  "sha2 0.10.9",
+ "test_helpers",
  "tracing",
 ]
 

@@ -9,7 +9,8 @@ use entities::{
 };
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait, Set};
 
-use crate::{db::Db, factory::wish as wish_factory};
+use crate::factory::wish as wish_factory;
+use common::db::Db;
 
 pub fn ticket(giving_user_id: UserId, user_relation_id: UserRelationId) -> ActiveModel {
     let now = Utc::now();

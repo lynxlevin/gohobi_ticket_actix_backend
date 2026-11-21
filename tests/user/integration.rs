@@ -2,7 +2,7 @@ use actix_web::{cookie::Cookie, http, test};
 use sea_orm::{ActiveModelTrait, DbErr};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 use user::LoginRequest;
 
 #[actix_web::test]

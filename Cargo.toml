@@ -15,6 +15,7 @@ members = [
     "src/diary_tag",
     "src/web_push_subscription",
     "src/server",
+    "src/test_helpers",
     "tests",
 ]
 default-members = ["src/gohobi_ticket"]

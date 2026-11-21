@@ -9,7 +9,7 @@ use sea_orm::{ActiveModelTrait, DbErr};
 use ticket::{ListWishesResponse, WishVisible};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 fn get_uri(user_relation_id: UserRelationId) -> String {
     format!("/api/user_relations/{user_relation_id}/wish/")

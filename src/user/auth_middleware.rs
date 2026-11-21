@@ -102,9 +102,10 @@ mod tests {
     use actix_web::test;
     use sea_orm::prelude::ActiveModelTrait;
 
-    use common::{db::get_db_connection, factory};
     use base::settings::get_test_settings;
+    use common::db::get_db_connection;
     use entities::users_user;
+    use test_helpers::factory;
 
     #[actix_web::test]
     async fn test_set_user() -> Result<(), String> {

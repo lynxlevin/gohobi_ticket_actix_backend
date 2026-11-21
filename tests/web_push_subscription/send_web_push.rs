@@ -5,7 +5,7 @@ use serde::Serialize;
 use ticket::{Message, MessageType};
 
 use crate::utils::{factory_helper::register_web_push_subscription, init_app, Connections};
-use common::factory::{self, WishReplyFactory};
+use test_helpers::factory::{self, WishReplyFactory};
 
 const URI: &str = "/api/web_push_subscription/send/";
 

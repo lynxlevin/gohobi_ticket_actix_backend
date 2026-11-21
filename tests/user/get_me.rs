@@ -3,7 +3,7 @@ use sea_orm::{ActiveModelTrait, DbErr};
 use user::UserVisible;
 
 use crate::utils::{init_app, Connections};
-use common::factory;
+use test_helpers::factory;
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

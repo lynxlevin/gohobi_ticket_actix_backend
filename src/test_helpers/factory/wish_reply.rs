@@ -7,7 +7,7 @@ use entities::{
 use sea_orm::{DbErr, EntityTrait, Set};
 use uuid::Uuid;
 
-use crate::db::Db;
+use common::db::Db;
 
 pub fn wish_reply(wish_id: Uuid, user_id: UserId) -> ActiveModel {
     ActiveModel {

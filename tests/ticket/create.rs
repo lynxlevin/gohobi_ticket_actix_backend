@@ -5,7 +5,7 @@ use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
 use ticket::{CreateTicketParams, CreateTicketRequest, TicketVisible, UpsertTicketResponse};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

@@ -4,10 +4,8 @@ use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter};
 use serde::{Deserialize, Serialize};
 
 use crate::utils::{init_app, Connections};
-use common::{
-    db::{decode_and_decrypt, encrypt_and_encode},
-    factory::{self, WebPushSubscriptionFactory},
-};
+use common::db::{decode_and_decrypt, encrypt_and_encode};
+use test_helpers::factory::{self, WebPushSubscriptionFactory};
 
 const URI: &str = "/api/web_push_subscription";
 

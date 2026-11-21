@@ -7,7 +7,7 @@ use entities::{
 };
 use sea_orm::{DbErr, EntityTrait, Set};
 
-use crate::db::Db;
+use common::db::Db;
 
 pub fn diary(user_relation_id: UserRelationId) -> ActiveModel {
     let now = Utc::now();

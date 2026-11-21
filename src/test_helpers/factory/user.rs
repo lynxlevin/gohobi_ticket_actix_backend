@@ -2,7 +2,7 @@ use entities::users_user;
 use sea_orm::{DbErr, EntityTrait, Set};
 use uuid::Uuid;
 
-use crate::db::Db;
+use common::db::Db;
 
 pub async fn get_users(db: &Db) -> Result<[users_user::Model; 3], DbErr> {
     let user_0 = user().username("user_0");

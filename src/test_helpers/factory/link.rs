@@ -3,7 +3,7 @@ use entities::diaries_diarytagrelation;
 use sea_orm::{ActiveModelTrait, DbErr, Set};
 use uuid::Uuid;
 
-use crate::db::Db;
+use common::db::Db;
 
 pub async fn link_diary_tag(
     db: &Db,

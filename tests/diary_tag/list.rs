@@ -1,8 +1,8 @@
 use actix_web::{http, test, HttpMessage};
-use common::factory::{self, *};
 use diary_tag::{DiaryTagVisible, ListDiaryTagsResponse};
 use entities::user_relations_userrelation::UserRelationId;
 use sea_orm::{ActiveModelTrait, DbErr};
+use test_helpers::factory::{self, *};
 
 use crate::utils::{init_app, Connections};
 

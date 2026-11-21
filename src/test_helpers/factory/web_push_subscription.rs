@@ -3,8 +3,8 @@ use entities::{users_user::UserId, web_push_subscription};
 use sea_orm::Set;
 use uuid::Uuid;
 
-use crate::db::encrypt_and_encode;
 use base::settings::types::Settings;
+use common::db::encrypt_and_encode;
 
 pub fn web_push_subscription(user_id: UserId) -> web_push_subscription::ActiveModel {
     let raw_endpoint = "endpoint".to_string();

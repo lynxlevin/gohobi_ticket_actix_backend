@@ -4,7 +4,7 @@ use sea_orm::{ActiveModelTrait, DbErr};
 use ticket::TicketVisible;
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 use user_relation::{AvailableTicketsOldest, AvailableTicketsResponse};
 
 fn get_uri(user_relation_id: UserRelationId) -> String {

@@ -3,7 +3,7 @@ use entities::web_push_subscription;
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, WebPushSubscriptionFactory};
+use test_helpers::factory::{self, WebPushSubscriptionFactory};
 
 const URI: &str = "/api/web_push_subscription";
 
