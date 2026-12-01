@@ -15,7 +15,7 @@ members = [
     "src/use_cases/wish_reply",
     "src/use_cases/diary",
     "src/use_cases/diary_tag",
-    "src/web_push_subscription",
+    "src/use_cases/web_push_subscription",
     "src/web_adapters",
     "src/server",
     "src/test_helpers",

@@ -1,10 +1,20 @@
-use common::db::encrypt_and_encode;
 use base::errors::use_case_errors::UseCaseError;
 use base::settings::types::Settings;
+use common::db::encrypt_and_encode;
 use db_adapters::web_push_subscription::{types::CreateWebPushSubscriptionParams, WebPushSubscriptionMutation};
 use entities::users_user;
+use serde::{Deserialize, Serialize};
 
-use crate::types::{WebPushSubscriptionCreateRequest, WebPushSubscriptionVisible};
+use crate::response_types::WebPushSubscriptionVisible;
+
+#[derive(Deserialize, Debug, Serialize, Clone, Default)]
+pub struct WebPushSubscriptionCreateRequest {
+    pub device_name: String,
+    pub endpoint: String,
+    pub expiration_epoch_time: Option<i64>,
+    pub p256dh_key: String,
+    pub auth_key: String,
+}
 
 pub async fn create_web_push_subscription<'a>(
     user: users_user::Model,

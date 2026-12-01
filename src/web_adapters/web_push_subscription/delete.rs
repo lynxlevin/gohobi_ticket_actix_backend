@@ -3,12 +3,12 @@ use actix_web::{
     web::{Data, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_401, response_500};
+use common::db::Db;
 use db_adapters::web_push_subscription::{WebPushSubscriptionMutation, WebPushSubscriptionQuery};
 use entities::users_user;
 
-use crate::use_cases::delete::delete_web_push_subscription;
+use web_push_subscription::delete::delete_web_push_subscription;
 
 #[tracing::instrument(skip(
     db, user

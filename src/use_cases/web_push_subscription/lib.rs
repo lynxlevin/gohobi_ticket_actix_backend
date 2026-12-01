@@ -1,3 +1,5 @@
+pub mod response_types;
+
 pub mod create;
 pub mod delete;
 pub mod list;

@@ -1,4 +1,3 @@
-use domain_services::web_push::MessageType;
 use entities::web_push_subscription;
 use sea_orm::FromQueryResult;
 use serde::{Deserialize, Serialize};
@@ -20,18 +19,4 @@ impl From<web_push_subscription::Model> for WebPushSubscriptionVisible {
     fn from(item: web_push_subscription::Model) -> Self {
         WebPushSubscriptionVisible::from(&item)
     }
-}
-
-#[derive(Deserialize, Debug, Serialize, Clone, Default)]
-pub struct WebPushSubscriptionCreateRequest {
-    pub device_name: String,
-    pub endpoint: String,
-    pub expiration_epoch_time: Option<i64>,
-    pub p256dh_key: String,
-    pub auth_key: String,
-}
-
-#[derive(Deserialize, Debug, Serialize, Clone)]
-pub struct WebPushSendRequest {
-    pub r#type: MessageType,
 }

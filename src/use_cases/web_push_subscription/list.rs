@@ -2,7 +2,7 @@ use base::errors::use_case_errors::UseCaseError;
 use db_adapters::web_push_subscription::WebPushSubscriptionQuery;
 use entities::users_user;
 
-use crate::types::WebPushSubscriptionVisible;
+use crate::response_types::WebPushSubscriptionVisible;
 
 pub async fn list_web_push_subscription<'a>(
     user: users_user::Model,

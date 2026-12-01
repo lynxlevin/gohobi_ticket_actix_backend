@@ -5,8 +5,12 @@ use domain_services::{
     wish_reply::{WishReplyService, WishReplyServiceError, WishReplyServiceQuery},
 };
 use entities::users_user;
+use serde::{Deserialize, Serialize};
 
-use crate::types::WebPushSendRequest;
+#[derive(Deserialize, Debug, Serialize, Clone)]
+pub struct WebPushSendRequest {
+    pub r#type: MessageType,
+}
 
 pub async fn send_web_push_use_case(
     user: users_user::Model,

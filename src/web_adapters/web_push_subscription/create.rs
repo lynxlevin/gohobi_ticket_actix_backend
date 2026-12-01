@@ -3,15 +3,15 @@ use actix_web::{
     web::{Data, Json, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::{
     errors::error_responses::{response_401, response_500},
     settings::types::Settings,
 };
+use common::db::Db;
 use db_adapters::web_push_subscription::WebPushSubscriptionMutation;
 use entities::users_user;
 
-use crate::{types::WebPushSubscriptionCreateRequest, use_cases::create::create_web_push_subscription};
+use web_push_subscription::create::{create_web_push_subscription, WebPushSubscriptionCreateRequest};
 
 #[tracing::instrument(skip(
     db, user, req

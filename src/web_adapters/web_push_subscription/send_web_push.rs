@@ -3,7 +3,6 @@ use actix_web::{
     web::{Data, Json, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::{
     errors::{
         error_responses::{response_401, response_404, response_500},
@@ -11,10 +10,11 @@ use base::{
     },
     settings::types::Settings,
 };
+use common::db::Db;
 use domain_services::{web_push::WebPushService, wish::WishService, wish_reply::WishReplyService};
 use entities::users_user;
 
-use crate::{types::WebPushSendRequest, use_cases::send_web_push::send_web_push_use_case};
+use web_push_subscription::send_web_push::{send_web_push_use_case, WebPushSendRequest};
 
 #[tracing::instrument(skip(
     db, settings, user

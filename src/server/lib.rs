@@ -9,8 +9,7 @@ use base::settings::types::Settings;
 pub use user::auth_middleware::AuthenticateUser;
 use user::auth_routes;
 use user_relation::user_relation_routes;
-use web_adapters::routes::{diary_routes, diary_tag_routes, ticket_routes, wish_reply_routes, wish_routes};
-use web_push_subscription::web_push_subscription_routes;
+use web_adapters::routes::*;
 
 pub use request_logger::RequestLogger;
 

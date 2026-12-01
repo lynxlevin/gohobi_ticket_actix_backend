@@ -3834,7 +3834,6 @@ dependencies = [
  "user",
  "user_relation",
  "web_adapters",
- "web_push_subscription",
 ]
 
 [[package]]
@@ -4970,13 +4969,16 @@ dependencies = [
  "base",
  "chrono",
  "common",
+ "db_adapters",
  "diary",
  "diary_tag",
  "domain_services",
  "entities",
  "serde",
  "ticket",
+ "tracing",
  "uuid",
+ "web_push_subscription",
  "wish",
  "wish_reply",
 ]
