@@ -31,31 +31,21 @@ async fn special_ticket_availability_endpoint(
 ) -> HttpResponse {
     match user {
         Some(user) => {
-            let query = query.into_inner();
-            // MYMEMO: move this into use_case
-            match query.validate() {
-                Ok(()) => {
-                    let user_relation_query = UserRelationQuery { db: &db.db };
-                    match check_special_ticket_availability(
-                        user.id,
-                        path_param.user_relation_id,
-                        user_relation_query,
-                        TicketService::init(&db),
-                        query,
-                    )
-                    .await
-                    {
-                        Ok(res) => HttpResponse::Ok().json(res),
-                        Err(e) => match e {
-                            CheckSpecialTicketAvailabilityError::NotFound(message) => response_404(&message),
-                            CheckSpecialTicketAvailabilityError::ValidationError(message) => {
-                                response_400(&message)
-                            }
-                            CheckSpecialTicketAvailabilityError::InternalServerError(_) => response_500(e),
-                        },
-                    }
-                }
-                Err(e) => response_400(&e),
+            match check_special_ticket_availability(
+                user.id,
+                path_param.user_relation_id,
+                UserRelationQuery { db: &db.db },
+                TicketService::init(&db),
+                query.into_inner(),
+            )
+            .await
+            {
+                Ok(res) => HttpResponse::Ok().json(res),
+                Err(e) => match e {
+                    CheckSpecialTicketAvailabilityError::NotFound(message) => response_404(&message),
+                    CheckSpecialTicketAvailabilityError::ValidationError(message) => response_400(&message),
+                    CheckSpecialTicketAvailabilityError::InternalServerError(_) => response_500(e),
+                },
             }
         }
         None => response_401(),
