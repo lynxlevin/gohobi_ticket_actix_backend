@@ -3832,7 +3832,6 @@ dependencies = [
  "futures",
  "tracing",
  "user",
- "user_relation",
  "web_adapters",
 ]
 
@@ -4323,7 +4322,6 @@ dependencies = [
  "test_helpers",
  "urlencoding",
  "user",
- "user_relation",
  "uuid",
  "web_adapters",
 ]
@@ -4977,6 +4975,7 @@ dependencies = [
  "serde",
  "ticket",
  "tracing",
+ "user_relation",
  "uuid",
  "web_push_subscription",
  "wish",

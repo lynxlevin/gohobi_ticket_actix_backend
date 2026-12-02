@@ -1,0 +1,24 @@
+[package]
+name = "user_relation"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "user_relation"
+path = "lib.rs"
+
+[dependencies]
+entities = { path = "../../entities" }
+common = { path = "../../common", features = ["db"] }
+base = { path = "../../base" }
+db_adapters = { path = "../../db_adapters" }
+domain_services = { path = "../../domain_services" }
+ticket = { path = "../ticket" }
+diary = { path = "../diary" }
+
+actix-web.workspace = true
+chrono.workspace = true
+futures.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

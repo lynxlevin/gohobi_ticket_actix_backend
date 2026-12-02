@@ -3,14 +3,16 @@ use actix_web::{
     web::{Data, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_401, response_500};
+use common::db::Db;
 use db_adapters::user_relation::UserRelationQuery;
 use entities::users_user;
 
-use crate::use_cases::list::list_user_relations;
+use user_relation::list::list_user_relations;
 
-#[tracing::instrument(skip(db, user))]
+#[tracing::instrument(skip(
+    db, user
+))]
 #[get("/")]
 async fn list_user_relations_endpoint(db: Data<Db>, user: Option<ReqData<users_user::Model>>) -> HttpResponse {
     match user {

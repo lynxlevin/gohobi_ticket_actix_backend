@@ -8,7 +8,6 @@ use actix_web::{cookie, web::scope, Scope};
 use base::settings::types::Settings;
 pub use user::auth_middleware::AuthenticateUser;
 use user::auth_routes;
-use user_relation::user_relation_routes;
 use web_adapters::routes::*;
 
 pub use request_logger::RequestLogger;

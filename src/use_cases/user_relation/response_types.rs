@@ -20,43 +20,6 @@ pub struct UserRelationVisible {
     pub first_diary_date: Option<NaiveDate>,
 }
 
-#[derive(Debug, Deserialize)]
-pub struct SpecialTicketAvailabilityQueryParam {
-    pub year: i32,
-    pub month: u32,
-}
-
-impl SpecialTicketAvailabilityQueryParam {
-    pub fn validate(&self) -> Result<(), String> {
-        self.validate_year()?;
-        self.validate_month()?;
-        Ok(())
-    }
-
-    fn validate_year(&self) -> Result<(), String> {
-        if self.year > 2200 {
-            return Err("Year must not be over 2200".to_string());
-        }
-        if self.year < 2000 {
-            return Err("Year must not be under 2000".to_string());
-        }
-        Ok(())
-    }
-
-    fn validate_month(&self) -> Result<(), String> {
-        if self.month < 1 || self.month > 12 {
-            return Err("Month must be within 1 to 12".to_string());
-        }
-
-        Ok(())
-    }
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct SearchRequest {
-    pub text: String,
-}
-
 #[derive(Serialize, Deserialize)]
 pub struct SearchResponse {
     pub giving_tickets: Vec<TicketVisible>,

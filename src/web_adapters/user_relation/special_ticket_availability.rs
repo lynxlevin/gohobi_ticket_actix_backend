@@ -3,18 +3,15 @@ use actix_web::{
     web::{Data, Path, Query, ReqData},
     HttpResponse,
 };
-use common::db::Db;
 use base::errors::error_responses::{response_400, response_401, response_404, response_500};
+use common::db::Db;
 use db_adapters::user_relation::UserRelationQuery;
 use domain_services::ticket::TicketService;
 use entities::{user_relations_userrelation::UserRelationId, users_user};
 use serde::{Deserialize, Serialize};
 
-use crate::{
-    types::SpecialTicketAvailabilityQueryParam,
-    use_cases::special_ticket_availability::{
-        check_special_ticket_availability, CheckSpecialTicketAvailabilityError,
-    },
+use user_relation::special_ticket_availability::{
+    check_special_ticket_availability, CheckSpecialTicketAvailabilityError, SpecialTicketAvailabilityQueryParam,
 };
 
 #[derive(Deserialize, Serialize, Debug)]
@@ -35,6 +32,7 @@ async fn special_ticket_availability_endpoint(
     match user {
         Some(user) => {
             let query = query.into_inner();
+            // MYMEMO: move this into use_case
             match query.validate() {
                 Ok(()) => {
                     let user_relation_query = UserRelationQuery { db: &db.db };

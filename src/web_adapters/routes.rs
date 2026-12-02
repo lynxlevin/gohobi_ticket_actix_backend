@@ -1,5 +1,12 @@
 use actix_web::web::{scope, ServiceConfig};
 
+pub fn user_relation_routes(cfg: &mut ServiceConfig) {
+    cfg.service(crate::user_relation::list::list_user_relations_endpoint)
+        .service(crate::user_relation::special_ticket_availability::special_ticket_availability_endpoint)
+        .service(crate::user_relation::search::search_endpoint)
+        .service(crate::user_relation::available_tickets::available_tickets_endpoint);
+}
+
 pub fn diary_routes(cfg: &mut ServiceConfig) {
     cfg.service(
         scope("/diaries")

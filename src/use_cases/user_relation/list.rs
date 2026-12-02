@@ -1,4 +1,4 @@
-use crate::{ListUserRelationsResponse, UserRelationVisible};
+use crate::response_types::{ListUserRelationsResponse, UserRelationVisible};
 use base::errors::use_case_errors::UseCaseError;
 use db_adapters::user_relation::UserRelationQuery;
 use entities::users_user;

@@ -10,7 +10,6 @@ path = "lib.rs"
 [dependencies]
 base = { path = "../base" }
 user = { path = "../user" }
-user_relation = { path = "../user_relation" }
 web_adapters = { path = "../web_adapters" }
 
 actix-session.workspace = true

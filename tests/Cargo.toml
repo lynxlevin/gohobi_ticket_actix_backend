@@ -12,7 +12,6 @@ entities = { path = "../src/entities" }
 common = { path = "../src/common", features = ["db", "redis"] }
 base = { path = "../src/base" }
 user = { path = "../src/user" }
-user_relation = { path = "../src/user_relation" }
 server = { path = "../src/server" }
 domain_services = { path = "../src/domain_services" }
 web_adapters = { path = "../src/web_adapters" }

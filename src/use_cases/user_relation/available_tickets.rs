@@ -1,4 +1,4 @@
-use crate::{AvailableTicketsOldest, AvailableTicketsResponse};
+use crate::response_types::{AvailableTicketsOldest, AvailableTicketsResponse};
 use base::errors::use_case_errors::UseCaseError;
 use db_adapters::user_relation::UserRelationQuery;
 use domain_services::ticket::{TicketService, TicketServiceQuery};

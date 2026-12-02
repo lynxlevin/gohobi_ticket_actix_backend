@@ -1,13 +1,19 @@
 use domain_services::ticket::TicketService;
 use futures::join;
+use serde::Deserialize;
 
-use crate::{SearchRequest, SearchResponse};
+use crate::response_types::SearchResponse;
 use base::errors::use_case_errors::UseCaseError;
 use common::db::Db;
 use db_adapters::user_relation::UserRelationQuery;
 use diary::list::{list_diary, DiaryListError, ListDiaryQueryParam};
 use entities::{user_relations_userrelation::UserRelationId, users_user};
 use ticket::list::{list_tickets, ListTicketsParams};
+
+#[derive(Deserialize, Debug)]
+pub struct SearchRequest {
+    pub text: String,
+}
 
 pub async fn search(
     user: users_user::Model,

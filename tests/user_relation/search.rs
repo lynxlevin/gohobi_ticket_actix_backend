@@ -5,7 +5,7 @@ use web_adapters::ticket::TicketVisible;
 
 use crate::utils::{init_app, Connections};
 use test_helpers::factory::{self, *};
-use user_relation::{DiaryTag, DiaryVisible, SearchRequest, SearchResponse};
+use web_adapters::user_relation::{DiaryTag, DiaryVisible, SearchRequest, SearchResponse};
 
 fn get_uri(user_relation_id: UserRelationId) -> String {
     format!("/api/user_relations/{}/search/", user_relation_id,)
