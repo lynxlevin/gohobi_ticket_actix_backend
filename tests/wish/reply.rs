@@ -65,9 +65,9 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 
 mod web_push_message {
     use actix_http::Uri;
-    use domain_services::web_push::{Message, MessageType, WebPushResult};
     use ece;
-    use web_adapters::wish::WishReplyResponse;
+    use test_helpers::web_push_types::{Message, MessageType};
+    use web_adapters::wish::{WebPushResult, WishReplyResponse};
 
     use crate::utils::factory_helper::register_web_push_subscription;
 

@@ -11,6 +11,7 @@ path = "lib.rs"
 base = { path = "../base" }
 common = { path = "../common", features = ["db"] }
 entities = { path = "../entities" }
+domain_services = { path = "../domain_services" }
 
 base64.workspace = true
 chrono.workspace = true

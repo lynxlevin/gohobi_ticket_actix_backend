@@ -8,7 +8,7 @@ use entities::{
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
-use domain_services::web_push::WebPushResult;
+pub use domain_services::web_push::WebPushResult;
 
 #[derive(Deserialize, Debug, Serialize, PartialEq)]
 pub struct WishVisible {

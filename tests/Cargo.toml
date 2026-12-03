@@ -13,7 +13,6 @@ common = { path = "../src/common", features = ["db", "redis"] }
 base = { path = "../src/base" }
 user = { path = "../src/user" }
 server = { path = "../src/server" }
-domain_services = { path = "../src/domain_services" }
 web_adapters = { path = "../src/web_adapters" }
 test_helpers = { path = "../src/test_helpers" }
 
