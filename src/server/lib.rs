@@ -5,14 +5,9 @@ use actix_session::{
     storage::RedisSessionStore,
 };
 use actix_web::{cookie, web::scope, Scope};
-use common::settings::types::Settings;
-use diary::diary_routes;
-use diary_tag::diary_tag_routes;
-use ticket::{ticket_routes, wish_reply_routes, wish_routes};
-pub use user::auth_middleware::AuthenticateUser;
-use user::auth_routes;
-use user_relation::user_relation_routes;
-use web_push_subscription::web_push_subscription_routes;
+use base::settings::types::Settings;
+pub use web_adapters::auth_middleware::AuthenticateUser;
+use web_adapters::routes::*;
 
 pub use request_logger::RequestLogger;
 

@@ -1,10 +1,10 @@
 use actix_web::{http, test, HttpMessage};
 use entities::tickets_ticket::{self, TicketId, TicketStatus};
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
-use ticket::{MakeWishParams, MakeWishRequest, MakeWishResponse, WebPushResult};
+use web_adapters::ticket::{MakeWishParams, MakeWishRequest, MakeWishResponse, WebPushResult};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path_no_web_push() -> Result<(), DbErr> {
@@ -110,7 +110,7 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 mod web_push_message {
     use actix_http::Uri;
     use ece;
-    use ticket::{Message, MessageType};
+    use test_helpers::web_push_types::{Message, MessageType};
 
     use crate::utils::factory_helper::register_web_push_subscription;
 

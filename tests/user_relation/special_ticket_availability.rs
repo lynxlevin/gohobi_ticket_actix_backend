@@ -3,7 +3,7 @@ use chrono::NaiveDate;
 use sea_orm::{ActiveModelTrait, DbErr};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path_available() -> Result<(), DbErr> {

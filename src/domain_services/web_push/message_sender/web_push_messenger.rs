@@ -6,7 +6,8 @@ use reqwest::Error as ReqwestError;
 use serde_json::json;
 use thiserror::Error;
 
-use common::{db::decode_and_decrypt, settings::types::Settings};
+use common::db::decode_and_decrypt;
+use base::settings::types::Settings;
 use entities::web_push_subscription;
 
 use crate::web_push::message_sender::{

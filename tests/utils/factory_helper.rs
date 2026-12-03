@@ -1,11 +1,9 @@
-use common::{
-    db::Db,
-    factory::{self, WebPushSubscriptionFactory},
-    settings::types::Settings,
-};
+use base::settings::types::Settings;
+use common::db::Db;
 use ece::EcKeyComponents;
 use entities::users_user::UserId;
 use sea_orm::{ActiveModelTrait, DbErr};
+use test_helpers::factory::{self, WebPushSubscriptionFactory};
 
 /// returns (auth_key, private_key)
 pub async fn register_web_push_subscription(

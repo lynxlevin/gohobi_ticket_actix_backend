@@ -1,4 +1,4 @@
-use common::{errors::use_case_errors::UseCaseError, settings::types::Settings};
+use base::{errors::use_case_errors::UseCaseError, settings::types::Settings};
 use deadpool_redis::{
     redis::{AsyncCommands, SetExpiry, SetOptions},
     Pool,

@@ -5,11 +5,11 @@ use actix_web::{
 };
 use entities::{user_relations_userrelation::UserRelationId, wish_reply};
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter};
-use ticket::WishReplyRequest;
 use uuid::Uuid;
+use web_adapters::wish::WishReplyRequest;
 
 use crate::utils::{init_app, Connections};
-use common::factory;
+use test_helpers::factory;
 
 fn get_uri(user_relation_id: UserRelationId, wish_id: Uuid) -> String {
     format!("/api/user_relations/{user_relation_id}/wish/{wish_id}/reply/")
@@ -66,7 +66,8 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 mod web_push_message {
     use actix_http::Uri;
     use ece;
-    use ticket::{Message, MessageType, WebPushResult, WishReplyResponse};
+    use test_helpers::web_push_types::{Message, MessageType};
+    use web_adapters::wish::{WebPushResult, WishReplyResponse};
 
     use crate::utils::factory_helper::register_web_push_subscription;
 

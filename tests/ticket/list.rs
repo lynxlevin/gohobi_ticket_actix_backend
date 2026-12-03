@@ -1,10 +1,10 @@
 use actix_web::{http, test, HttpMessage};
 use entities::tickets_ticket::TicketStatus;
 use sea_orm::{ActiveModelTrait, DbErr};
-use ticket::{ListTicketResponse, TicketVisible};
+use web_adapters::ticket::{ListTicketResponse, TicketVisible};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn list_giving_tickets() -> Result<(), DbErr> {

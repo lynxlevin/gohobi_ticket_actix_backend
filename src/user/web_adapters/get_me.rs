@@ -1,6 +1,6 @@
 use crate::{types::UserVisible, use_cases::get_me::get_me};
 use actix_web::{get, web::ReqData, HttpResponse};
-use common::errors::{
+use base::errors::{
     error_responses::{response_401, response_500},
     use_case_errors::UseCaseError,
 };

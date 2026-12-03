@@ -672,6 +672,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
+name = "base"
+version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "dotenvy",
+ "serde",
+ "tracing",
+]
+
+[[package]]
 name = "base16ct"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -959,17 +969,12 @@ dependencies = [
 name = "common"
 version = "0.1.0"
 dependencies = [
- "actix-web",
  "aes-gcm 0.10.3",
+ "base",
  "base64 0.22.1",
- "chrono",
  "deadpool-redis",
- "dotenvy",
  "entities",
  "sea-orm",
- "serde",
- "tracing",
- "uuid",
 ]
 
 [[package]]
@@ -1233,10 +1238,12 @@ name = "db_adapters"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "entities",
  "sea-orm",
+ "test_helpers",
  "uuid",
 ]
 
@@ -1360,7 +1367,6 @@ dependencies = [
 name = "diary"
 version = "0.1.0"
 dependencies = [
- "actix-web",
  "chrono",
  "common",
  "domain_services",
@@ -1375,7 +1381,6 @@ dependencies = [
 name = "diary_tag"
 version = "0.1.0"
 dependencies = [
- "actix-web",
  "common",
  "domain_services",
  "entities",
@@ -1425,6 +1430,7 @@ name = "domain_services"
 version = "0.1.0"
 dependencies = [
  "aes-gcm 0.10.3",
+ "base",
  "base64 0.22.1",
  "chrono",
  "common",
@@ -1439,6 +1445,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2 0.10.9",
+ "test_helpers",
  "thiserror",
  "uuid",
 ]
@@ -1850,6 +1857,7 @@ version = "0.1.0"
 dependencies = [
  "actix-session",
  "actix-web",
+ "base",
  "common",
  "entities",
  "server",
@@ -3819,16 +3827,11 @@ version = "0.1.0"
 dependencies = [
  "actix-session",
  "actix-web",
+ "base",
  "chrono",
- "common",
- "diary",
- "diary_tag",
  "futures",
- "ticket",
  "tracing",
- "user",
- "user_relation",
- "web_push_subscription",
+ "web_adapters",
 ]
 
 [[package]]
@@ -4284,16 +4287,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "test_helpers"
+version = "0.1.0"
+dependencies = [
+ "base",
+ "base64 0.22.1",
+ "chrono",
+ "common",
+ "domain_services",
+ "entities",
+ "sea-orm",
+ "uuid",
+]
+
+[[package]]
 name = "tests"
 version = "0.1.0"
 dependencies = [
  "actix-http",
  "actix-session",
  "actix-web",
+ "base",
  "chrono",
  "common",
- "diary",
- "diary_tag",
  "ece",
  "entities",
  "env_logger",
@@ -4302,11 +4318,11 @@ dependencies = [
  "serde",
  "serde_json",
  "server",
- "ticket",
+ "test_helpers",
  "urlencoding",
  "user",
- "user_relation",
  "uuid",
+ "web_adapters",
 ]
 
 [[package]]
@@ -4342,7 +4358,7 @@ dependencies = [
 name = "ticket"
 version = "0.1.0"
 dependencies = [
- "actix-web",
+ "base",
  "chrono",
  "common",
  "domain_services",
@@ -4748,6 +4764,7 @@ dependencies = [
  "actix-session",
  "actix-web",
  "argon2",
+ "base",
  "base64 0.22.1",
  "common",
  "deadpool-redis",
@@ -4757,6 +4774,7 @@ dependencies = [
  "sea-orm",
  "serde",
  "sha2 0.10.9",
+ "test_helpers",
  "tracing",
 ]
 
@@ -4765,6 +4783,7 @@ name = "user_relation"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "chrono",
  "common",
  "db_adapters",
@@ -4940,10 +4959,35 @@ dependencies = [
 ]
 
 [[package]]
+name = "web_adapters"
+version = "0.1.0"
+dependencies = [
+ "actix-web",
+ "base",
+ "chrono",
+ "common",
+ "db_adapters",
+ "diary",
+ "diary_tag",
+ "domain_services",
+ "entities",
+ "serde",
+ "ticket",
+ "tracing",
+ "user",
+ "user_relation",
+ "uuid",
+ "web_push_subscription",
+ "wish",
+ "wish_reply",
+]
+
+[[package]]
 name = "web_push_subscription"
 version = "0.1.0"
 dependencies = [
  "actix-web",
+ "base",
  "common",
  "db_adapters",
  "domain_services",
@@ -5122,6 +5166,35 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef"
 dependencies = [
  "memchr",
+]
+
+[[package]]
+name = "wish"
+version = "0.1.0"
+dependencies = [
+ "base",
+ "chrono",
+ "common",
+ "domain_services",
+ "entities",
+ "mockito",
+ "serde",
+ "thiserror",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "wish_reply"
+version = "0.1.0"
+dependencies = [
+ "common",
+ "domain_services",
+ "entities",
+ "mockito",
+ "thiserror",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]

@@ -1,4 +1,5 @@
-use common::{db::init_test_db, settings::get_test_settings};
+use base::settings::get_test_settings;
+use common::db::init_test_db;
 pub use entities; // This is for db.get_schema_registry to find entities.
 
 #[actix_web::main]

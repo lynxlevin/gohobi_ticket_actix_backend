@@ -9,7 +9,8 @@ path = "lib.rs"
 
 [dependencies]
 entities = { path = "../entities" }
-common = { path = "../common", features = ["errors", "settings", "db"] }
+common = { path = "../common", features = ["db"] }
+base = { path = "../base" }
 
 actix-session = { workspace = true, features = [] }
 actix-web.workspace = true
@@ -24,4 +25,4 @@ sha2.workspace = true
 tracing.workspace = true
 
 [dev-dependencies]
-common = { path = "../common", features = ["errors", "settings", "db", "factory"] }
+test_helpers = { path = "../test_helpers" }

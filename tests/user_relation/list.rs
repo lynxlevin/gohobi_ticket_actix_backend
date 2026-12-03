@@ -1,10 +1,10 @@
 use actix_web::{http, test, HttpMessage};
 use chrono::{Days, Utc};
 use sea_orm::{ActiveModelTrait, DbErr};
-use user_relation::{ListUserRelationsResponse, UserRelationVisible};
+use web_adapters::user_relation::{ListUserRelationsResponse, UserRelationVisible};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

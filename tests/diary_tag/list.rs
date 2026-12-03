@@ -1,8 +1,8 @@
 use actix_web::{http, test, HttpMessage};
-use common::factory::{self, *};
-use diary_tag::{DiaryTagVisible, ListDiaryTagsResponse};
 use entities::user_relations_userrelation::UserRelationId;
 use sea_orm::{ActiveModelTrait, DbErr};
+use test_helpers::factory::{self, *};
+use web_adapters::diary_tag::{ListDiaryTagItem, ListDiaryTagsResponse};
 
 use crate::utils::{init_app, Connections};
 
@@ -36,8 +36,8 @@ async fn happy_path() -> Result<(), DbErr> {
     let res: ListDiaryTagsResponse = test::read_body_json(res).await;
     let expected = ListDiaryTagsResponse {
         diary_tags: vec![
-            DiaryTagVisible { id: tag_0.id, text: tag_0.text, sort_no: tag_0.sort_no },
-            DiaryTagVisible { id: tag_1.id, text: tag_1.text, sort_no: tag_1.sort_no },
+            ListDiaryTagItem { id: tag_0.id, text: tag_0.text, sort_no: tag_0.sort_no },
+            ListDiaryTagItem { id: tag_1.id, text: tag_1.text, sort_no: tag_1.sort_no },
         ],
     };
     assert_eq!(res, expected);

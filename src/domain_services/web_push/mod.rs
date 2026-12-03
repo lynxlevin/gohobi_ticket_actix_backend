@@ -2,7 +2,8 @@ mod message_sender;
 mod web_push_mutation;
 mod web_push_query;
 
-use common::{db::Db, settings::types::Settings};
+use common::db::Db;
+use base::settings::types::Settings;
 use entities::users_user::UserId;
 use sea_orm::{DbConn, TransactionError};
 use serde::{Deserialize, Serialize};

@@ -8,7 +8,8 @@ name = "domain_services"
 path = "lib.rs"
 
 [dependencies]
-common = { path = "../common", features = ["db", "factory", "settings"]}
+common = { path = "../common", features = ["db"]}
+base = { path = "../base" }
 entities = { path = "../entities" }
 
 aes-gcm.workspace = true
@@ -27,4 +28,6 @@ thiserror.workspace = true
 uuid.workspace = true
 
 [dev-dependencies]
+test_helpers = { path = "../test_helpers" }
+
 ece.workspace = true

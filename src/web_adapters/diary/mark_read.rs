@@ -1,0 +1,37 @@
+use actix_web::{
+    put,
+    web::{Data, Path, ReqData},
+    HttpResponse,
+};
+use base::errors::error_responses::{response_401, response_404, response_500};
+use common::db::Db;
+use entities::users_user;
+use serde::{Deserialize, Serialize};
+use uuid::Uuid;
+
+use diary::mark_read::{mark_diary_read, DiaryMarkReadError};
+
+#[derive(Deserialize, Serialize, Debug)]
+struct PathParam {
+    diary_id: Uuid,
+}
+
+#[put("/{diary_id}/mark_read/")]
+async fn mark_diary_read_endpoint(
+    db: Data<Db>,
+    user: Option<ReqData<users_user::Model>>,
+    path_param: Path<PathParam>,
+) -> HttpResponse {
+    match user {
+        Some(user) => match mark_diary_read(user.into_inner(), &db, path_param.diary_id).await {
+            Ok(_) => HttpResponse::Ok().finish(),
+            Err(e) => match e {
+                DiaryMarkReadError::UserRelationNotFound() | DiaryMarkReadError::DiaryNotFound() => {
+                    response_404(e)
+                }
+                _ => response_500(e),
+            },
+        },
+        None => response_401(),
+    }
+}

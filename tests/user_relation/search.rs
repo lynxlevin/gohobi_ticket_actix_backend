@@ -1,12 +1,11 @@
 use actix_web::{http, test, HttpMessage};
-use diary::{DiaryTag, DiaryVisible};
 use entities::{tickets_ticket::TicketStatus, user_relations_userrelation::UserRelationId};
 use sea_orm::{ActiveModelTrait, DbErr};
-use ticket::TicketVisible;
+use web_adapters::ticket::TicketVisible;
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
-use user_relation::{SearchRequest, SearchResponse};
+use test_helpers::factory::{self, *};
+use web_adapters::user_relation::{DiaryTag, DiaryVisible, SearchRequest, SearchResponse};
 
 fn get_uri(user_relation_id: UserRelationId) -> String {
     format!("/api/user_relations/{}/search/", user_relation_id,)

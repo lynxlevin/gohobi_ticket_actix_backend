@@ -1,10 +1,10 @@
 use actix_web::{http, test, HttpMessage};
 use entities::tickets_ticket::{self, TicketId, TicketStatus};
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
-use ticket::{TicketVisible, UpsertTicketResponse};
+use web_adapters::ticket::{TicketVisible, UpsertTicketResponse};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn read_unread_ticket() -> Result<(), DbErr> {

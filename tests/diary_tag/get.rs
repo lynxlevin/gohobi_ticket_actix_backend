@@ -1,8 +1,8 @@
 use actix_web::{http, test, HttpMessage};
-use common::factory::{self, *};
-use diary_tag::DiaryTagVisibleWithDiaryCount;
 use sea_orm::{ActiveModelTrait, DbErr};
+use test_helpers::factory::{self, *};
 use uuid::Uuid;
+use web_adapters::diary_tag::GetDiaryTagResponse;
 
 use crate::utils::{init_app, Connections};
 
@@ -32,13 +32,9 @@ async fn happy_path() -> Result<(), DbErr> {
 
     assert_eq!(res.status(), http::StatusCode::OK);
 
-    let res: DiaryTagVisibleWithDiaryCount = test::read_body_json(res).await;
-    let expected = DiaryTagVisibleWithDiaryCount {
-        id: tag.id,
-        text: tag.text,
-        sort_no: tag.sort_no,
-        diary_count: diary_count,
-    };
+    let res: GetDiaryTagResponse = test::read_body_json(res).await;
+    let expected =
+        GetDiaryTagResponse { id: tag.id, text: tag.text, sort_no: tag.sort_no, diary_count: diary_count };
     assert_eq!(res, expected);
 
     Ok(())

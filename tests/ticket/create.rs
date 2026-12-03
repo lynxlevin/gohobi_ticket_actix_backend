@@ -2,10 +2,10 @@ use actix_web::{http, test, HttpMessage};
 use chrono::{Days, Utc};
 use entities::tickets_ticket::{self, TicketStatus};
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
-use ticket::{CreateTicketParams, CreateTicketRequest, TicketVisible, UpsertTicketResponse};
+use web_adapters::ticket::{CreateTicketParams, CreateTicketRequest, TicketVisible, UpsertTicketResponse};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

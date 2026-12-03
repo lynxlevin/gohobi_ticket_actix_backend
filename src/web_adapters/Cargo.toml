@@ -1,0 +1,29 @@
+[package]
+name = "web_adapters"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "web_adapters"
+path = "lib.rs"
+
+[dependencies]
+entities = { path = "../entities" }
+common = { path = "../common", features = ["db"] }
+base = { path = "../base" }
+user = { path = "../user" }
+user_relation = { path = "../use_cases/user_relation" }
+ticket = { path = "../use_cases/ticket" }
+wish = { path = "../use_cases/wish" }
+wish_reply = { path = "../use_cases/wish_reply" }
+diary = { path = "../use_cases/diary" }
+diary_tag = { path = "../use_cases/diary_tag" }
+web_push_subscription = { path = "../use_cases/web_push_subscription" }
+domain_services = { path = "../domain_services" }
+db_adapters = { path = "../db_adapters" }
+
+actix-web.workspace = true
+chrono.workspace = true
+serde.workspace = true
+tracing.workspace = true
+uuid.workspace = true

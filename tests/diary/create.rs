@@ -1,6 +1,5 @@
 use actix_web::{http, test, HttpMessage};
 use chrono::{Days, Utc};
-use diary::{CreateDiaryRequest, DiaryTag, DiaryVisible};
 use entities::{
     diaries_diary::{self, DiaryStatus},
     diaries_diarytagrelation,
@@ -10,9 +9,10 @@ use sea_orm::{
     ActiveModelTrait, ColumnTrait, DbErr, DeriveColumn, EntityTrait, EnumIter, QueryFilter, QuerySelect,
 };
 use uuid::Uuid;
+use web_adapters::diary::{CreateDiaryRequest, DiaryTag, DiaryVisible};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, DiaryFactory, UserRelationFactory};
+use test_helpers::factory::{self, DiaryFactory, UserRelationFactory};
 
 #[derive(DeriveColumn, Copy, Debug, Clone, EnumIter)]
 enum TagLinkTagId {

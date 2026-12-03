@@ -1,0 +1,20 @@
+[package]
+name = "web_push_subscription"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "web_push_subscription"
+path = "lib.rs"
+
+[dependencies]
+entities = { path = "../../entities" }
+common = { path = "../../common", features = ["db"] }
+base = { path = "../../base" }
+db_adapters = { path = "../../db_adapters" }
+domain_services = { path = "../../domain_services" }
+
+actix-web.workspace = true
+sea-orm.workspace = true
+serde.workspace = true
+tracing.workspace = true

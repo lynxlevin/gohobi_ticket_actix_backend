@@ -1,14 +1,14 @@
 use actix_web::{http, test, HttpMessage};
 use chrono::{TimeDelta, Utc};
-use diary::{DiaryTag, DiaryVisible};
 use entities::{
     diaries_diary::{self, DiaryStatus},
     user_relations_userrelation::UserRelationId,
 };
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, QueryFilter, QueryOrder};
+use web_adapters::diary::{DiaryTag, DiaryVisible};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {

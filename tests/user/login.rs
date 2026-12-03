@@ -3,7 +3,7 @@ use entities::users_user;
 use sea_orm::{ActiveModelTrait, DbErr, EntityTrait};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
+use test_helpers::factory::{self, *};
 use user::LoginRequest;
 
 #[actix_web::test]

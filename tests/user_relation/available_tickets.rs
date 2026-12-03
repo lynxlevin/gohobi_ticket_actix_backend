@@ -1,11 +1,13 @@
 use actix_web::{http, test, HttpMessage};
 use entities::user_relations_userrelation::UserRelationId;
 use sea_orm::{ActiveModelTrait, DbErr};
-use ticket::TicketVisible;
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, *};
-use user_relation::{AvailableTicketsOldest, AvailableTicketsResponse};
+use test_helpers::factory::{self, *};
+use web_adapters::{
+    ticket::TicketVisible,
+    user_relation::{AvailableTicketsOldest, AvailableTicketsResponse},
+};
 
 fn get_uri(user_relation_id: UserRelationId) -> String {
     format!("/api/user_relations/{}/available_tickets/", user_relation_id,)

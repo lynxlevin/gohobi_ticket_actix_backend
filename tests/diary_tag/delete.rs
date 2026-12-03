@@ -1,7 +1,7 @@
 use actix_web::{http, test, HttpMessage};
-use common::factory::{self, *};
 use entities::{diaries_diary, diaries_diarytag, diaries_diarytagrelation};
 use sea_orm::{ActiveModelTrait, ColumnTrait, DbErr, EntityTrait, PaginatorTrait, QueryFilter};
+use test_helpers::factory::{self, *};
 use uuid::Uuid;
 
 use crate::utils::{init_app, Connections};

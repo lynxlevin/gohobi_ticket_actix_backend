@@ -12,7 +12,7 @@ use actix_web::{
     HttpResponse,
 };
 use common::db::Db;
-use common::{
+use base::{
     errors::{
         error_responses::{response_400, response_404, response_500},
         use_case_errors::UseCaseError,
@@ -22,7 +22,9 @@ use common::{
 use deadpool_redis::Pool;
 use entities::users_user::UserId;
 
-#[tracing::instrument(skip(db, redis_pool, settings, req_user, session))]
+#[tracing::instrument(skip(
+    db, redis_pool, settings, req_user, session
+))]
 #[post("/login")]
 async fn login_user_endpoint(
     db: Data<Db>,

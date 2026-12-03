@@ -3,7 +3,7 @@ use sea_orm::{ActiveModelTrait, DbErr};
 use serde::{Deserialize, Serialize};
 
 use crate::utils::{init_app, Connections};
-use common::factory::{self, WebPushSubscriptionFactory};
+use test_helpers::factory::{self, WebPushSubscriptionFactory};
 
 const URI: &str = "/api/web_push_subscription";
 

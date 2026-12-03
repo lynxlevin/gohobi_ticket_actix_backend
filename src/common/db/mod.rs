@@ -3,7 +3,7 @@ mod encryptor;
 
 use sea_orm::{ConnectionTrait, Database, DbConn, DbErr};
 
-use crate::settings::types::Settings;
+use base::settings::types::Settings;
 
 pub use encryptor::{decode_and_decrypt, encrypt_and_encode};
 

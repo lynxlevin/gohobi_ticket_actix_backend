@@ -25,12 +25,10 @@ impl UserMutation<'_> {
 
 #[cfg(test)]
 mod tests {
-    use common::{
-        db::get_db_connection,
-        factory::{self, *},
-        settings::get_test_settings,
-    };
+    use base::settings::get_test_settings;
+    use common::db::get_db_connection;
     use sea_orm::{DbErr, EntityTrait};
+    use test_helpers::factory::{self, *};
 
     use crate::constants::ARGON2_START_WORD;
 

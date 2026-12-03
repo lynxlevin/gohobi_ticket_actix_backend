@@ -6,7 +6,7 @@ use thiserror::Error;
 use uuid::Uuid;
 pub use web_push_messenger::WebPushMessenger;
 
-use common::settings::types::Settings;
+use base::settings::types::Settings;
 use entities::{user_relations_userrelation::UserRelationId, web_push_subscription};
 
 use crate::web_push::message_sender::web_push_messenger::WebPushMessengerError;
