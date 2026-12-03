@@ -7,3 +7,4 @@ pub mod wish;
 pub mod wish_reply;
 
 pub mod routes;
+pub use user::auth_middleware;

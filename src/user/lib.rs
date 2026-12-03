@@ -8,4 +8,4 @@ mod use_cases;
 mod web_adapters;
 
 pub use types::{LoginRequest, UserVisible};
-pub use web_adapters::auth_routes;
+pub use web_adapters::*;

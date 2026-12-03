@@ -11,6 +11,7 @@ path = "lib.rs"
 entities = { path = "../entities" }
 common = { path = "../common", features = ["db"] }
 base = { path = "../base" }
+user = { path = "../user" }
 user_relation = { path = "../use_cases/user_relation" }
 ticket = { path = "../use_cases/ticket" }
 wish = { path = "../use_cases/wish" }

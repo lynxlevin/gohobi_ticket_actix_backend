@@ -1,5 +1,14 @@
 use actix_web::web::{scope, ServiceConfig};
 
+pub fn auth_routes(cfg: &mut ServiceConfig) {
+    cfg.service(
+        scope("/users")
+            .service(user::login::login_user_endpoint)
+            .service(user::get_me::get_me_endpoint)
+            .service(user::logout::logout_endpoint),
+    );
+}
+
 pub fn user_relation_routes(cfg: &mut ServiceConfig) {
     cfg.service(crate::user_relation::list::list_user_relations_endpoint)
         .service(crate::user_relation::special_ticket_availability::special_ticket_availability_endpoint)
