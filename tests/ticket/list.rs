@@ -9,7 +9,7 @@ use test_helpers::factory::{self, *};
 #[actix_web::test]
 async fn list_giving_tickets() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [me, you, other_user, ..] = factory::get_users(&db).await?;
+    let [me, you, other_user, ..] = factory::get_users_four(&db).await?;
     let user_relation = factory::user_relation(me.id, you.id).insert(&db.db).await?;
     let _other_relation = factory::user_relation(other_user.id, me.id).insert(&db.db).await?;
 
@@ -98,7 +98,7 @@ async fn list_giving_tickets() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn list_receiving_tickets() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [me, you, other_user, ..] = factory::get_users(&db).await?;
+    let [me, you, other_user, ..] = factory::get_users_four(&db).await?;
     let user_relation = factory::user_relation(me.id, you.id).insert(&db.db).await?;
     let _other_relation = factory::user_relation(other_user.id, me.id).insert(&db.db).await?;
 
@@ -187,7 +187,7 @@ async fn list_receiving_tickets() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn empty_on_unrelated_relation() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [me, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [me, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;
@@ -232,7 +232,7 @@ mod gift_date_lte_gte {
     #[actix_web::test]
     async fn list_giving_tickets() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [me, you, ..] = factory::get_users(&db).await?;
+        let [me, you] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(me.id, you.id).insert(&db.db).await?;
 
         let tickets = create_tickets(
@@ -284,7 +284,7 @@ mod gift_date_lte_gte {
     #[actix_web::test]
     async fn list_receiving_tickets() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [me, you, ..] = factory::get_users(&db).await?;
+        let [me, you] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(me.id, you.id).insert(&db.db).await?;
 
         let tickets = create_tickets(

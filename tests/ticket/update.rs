@@ -9,7 +9,7 @@ use test_helpers::factory::{self, *};
 #[actix_web::test]
 async fn update_description_of_unread_ticket() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
 
@@ -46,7 +46,7 @@ async fn update_description_of_unread_ticket() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn update_description_of_read_ticket_changes_to_edited() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let ticket = factory::ticket(user_0.id, user_relation.id)
         .status(TicketStatus::Read)
@@ -86,7 +86,7 @@ async fn update_description_of_read_ticket_changes_to_edited() -> Result<(), DbE
 #[actix_web::test]
 async fn publish_draft_ticket() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let ticket = factory::ticket(user_0.id, user_relation.id)
         .status(TicketStatus::Draft)
@@ -124,7 +124,7 @@ async fn publish_draft_ticket() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn update_only_is_special() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
 
@@ -159,7 +159,7 @@ async fn update_only_is_special() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_cases() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;
@@ -207,7 +207,7 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn forbidden_on_receiving_ticket() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let receiving_ticket = factory::ticket(user_1.id, user_relation.id).insert(&db.db).await?;
 

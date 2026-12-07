@@ -11,7 +11,10 @@ use crate::user_relations_userrelation::UserRelationId;
 #[derive(Clone, Debug, PartialEq, Eq, DeriveEntityModel, Serialize, Deserialize)]
 #[sea_orm(table_name = "diaries_diary")]
 pub struct Model {
-    #[sea_orm(primary_key, auto_increment = false)]
+    #[sea_orm(
+        primary_key,
+        auto_increment = false
+    )]
     pub id: Uuid,
     #[sea_orm(column_type = "Text")]
     pub entry: String,
@@ -21,14 +24,26 @@ pub struct Model {
     pub user_relation_id: UserRelationId,
     pub user_1_status: DiaryStatus,
     pub user_2_status: DiaryStatus,
-    #[sea_orm(has_many, via = "diaries_diarytagrelation")]
+    #[sea_orm(
+        has_many,
+        via = "diaries_diarytagrelation"
+    )]
     pub tags: HasMany<super::diaries_diarytag::Entity>,
-    #[sea_orm(belongs_to, from = "user_relation_id", to = "id", on_update = "NoAction", on_delete = "NoAction")]
-    pub user_relations_userrelation: HasOne<super::user_relations_userrelation::Entity>,
+    #[sea_orm(
+        belongs_to,
+        from = "user_relation_id",
+        to = "id",
+        on_update = "NoAction",
+        on_delete = "NoAction"
+    )]
+    pub user_relation: HasOne<super::user_relations_userrelation::Entity>,
 }
 
 #[derive(DeriveValueType, Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Copy)]
-#[sea_orm(value_type = "String", column_type = "String(StringLen::N(8))")]
+#[sea_orm(
+    value_type = "String",
+    column_type = "String(StringLen::N(8))"
+)]
 pub enum DiaryStatus {
     Unread,
     Read,

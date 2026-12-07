@@ -9,7 +9,7 @@ use crate::utils::{init_app, Connections};
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, other_user, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1, other_user, ..] = factory::get_users_four(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let other_relation = factory::user_relation(other_user.id, user_0.id).insert(&db.db).await?;
 
@@ -48,7 +48,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_cases() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [user, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;

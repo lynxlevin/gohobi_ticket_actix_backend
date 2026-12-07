@@ -19,7 +19,7 @@ async fn happy_path_type_make_wish() -> Result<(), DbErr> {
     let Connections { app, db, settings, .. } = init_app().await?;
     let mut mock_server = mockito::Server::new_async().await;
 
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let giving_ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
     let wish = factory::wish(&giving_ticket).insert(&db.db).await?;
@@ -70,7 +70,7 @@ async fn happy_path_type_wish_reply() -> Result<(), DbErr> {
     let Connections { app, db, settings, .. } = init_app().await?;
     let mut mock_server = mockito::Server::new_async().await;
 
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let receiving_ticket = factory::ticket(user_1.id, user_relation.id).insert(&db.db).await?;
     let wish = factory::wish(&receiving_ticket).insert(&db.db).await?;
@@ -164,7 +164,7 @@ mod not_found {
         let Connections { app, db, settings, .. } = init_app().await?;
         let mock_server = mockito::Server::new_async().await;
 
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let receiving_ticket = factory::ticket(user_1.id, user_relation.id).insert(&db.db).await?;
         let _wish = factory::wish(&receiving_ticket).insert(&db.db).await?;
@@ -188,7 +188,7 @@ mod not_found {
     async fn no_web_push_subscription() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
 
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let receiving_ticket = factory::ticket(user_1.id, user_relation.id).insert(&db.db).await?;
         let _wish = factory::wish(&receiving_ticket).insert(&db.db).await?;

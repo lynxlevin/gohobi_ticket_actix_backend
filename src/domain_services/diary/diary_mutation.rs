@@ -9,7 +9,8 @@ use entities::{
 };
 use sea_orm::{
     ActiveModelTrait, ActiveValue::Set, ColumnTrait, Condition, ConnectionTrait, DbErr, EntityTrait,
-    IntoActiveModel, JoinType::LeftJoin, QueryFilter, QueryOrder, QuerySelect, RelationTrait, TransactionTrait,
+    IntoActiveModel, JoinType::LeftJoin, Order::Asc, QueryFilter, QueryOrder, QuerySelect, RelationTrait,
+    TransactionTrait,
 };
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -37,6 +38,7 @@ pub trait DiaryServiceMutation {
     fn create(&self, params: DiaryCreateParams) -> impl Future<Output = Result<DiaryWithTags, DiaryServiceError>>;
     fn update(&self, params: DiaryUpdateParams) -> impl Future<Output = Result<DiaryWithTags, DiaryServiceError>>;
     fn mark_read(&self, user_id: UserId, diary_id: Uuid) -> impl Future<Output = Result<(), DiaryServiceError>>;
+    fn delete(&self, user_id: UserId, diary_id: Uuid) -> impl Future<Output = Result<(), DiaryServiceError>>;
 }
 
 impl DiaryServiceMutation for DiaryService<'_> {
@@ -92,7 +94,7 @@ impl DiaryServiceMutation for DiaryService<'_> {
                     .await?;
 
                     if user_relation.first_diary_date.is_none_or(|date| date > params.date) {
-                        update_first_diary_date(txn, user_relation, params.date).await?;
+                        update_first_diary_date(txn, user_relation, Some(params.date)).await?;
                     }
 
                     Ok(DiaryWithTags {
@@ -131,11 +133,11 @@ impl DiaryServiceMutation for DiaryService<'_> {
                 Box::pin(async move {
                     match user_relation.first_diary_date {
                         None => {
-                            update_first_diary_date(txn, user_relation, params.date).await?;
+                            update_first_diary_date(txn, user_relation, Some(params.date)).await?;
                         }
                         Some(first_date) => {
                             if first_date > params.date {
-                                update_first_diary_date(txn, user_relation, params.date).await?;
+                                update_first_diary_date(txn, user_relation, Some(params.date)).await?;
                             } else if first_date == diary.date {
                                 let first_diary = Entity::find()
                                     .filter(Column::UserRelationId.eq(diary.user_relation_id))
@@ -144,9 +146,10 @@ impl DiaryServiceMutation for DiaryService<'_> {
                                     .one(txn)
                                     .await?;
                                 if first_diary.is_some() {
-                                    update_first_diary_date(txn, user_relation, first_diary.unwrap().date).await?;
+                                    update_first_diary_date(txn, user_relation, Some(first_diary.unwrap().date))
+                                        .await?;
                                 } else {
-                                    update_first_diary_date(txn, user_relation, params.date).await?;
+                                    update_first_diary_date(txn, user_relation, Some(params.date)).await?;
                                 }
                             }
                         }
@@ -251,15 +254,54 @@ impl DiaryServiceMutation for DiaryService<'_> {
 
         Ok(())
     }
+
+    async fn delete(&self, user_id: UserId, diary_id: Uuid) -> Result<(), DiaryServiceError> {
+        let mut diary = Entity::load()
+            .with(user_relation::Entity)
+            .filter(Column::Id.eq(diary_id))
+            .filter(
+                Condition::any()
+                    .add(user_relation::Column::User1Id.eq(user_id))
+                    .add(user_relation::Column::User2Id.eq(user_id)),
+            )
+            .one(self.db)
+            .await?
+            .ok_or(DiaryServiceError::DiaryNotFound())?;
+
+        let user_relation = diary
+            .user_relation
+            .take()
+            .ok_or(DiaryServiceError::UserRelationNotFound())?;
+
+        self.db
+            .transaction_async(async |txn| {
+                if user_relation.first_diary_date.is_some_and(|date| date == diary.date) {
+                    let first_diary = Entity::find()
+                        .filter(Column::UserRelationId.eq(user_relation.id))
+                        .filter(Column::Id.ne(diary_id))
+                        .order_by(Column::Date, Asc)
+                        .one(txn)
+                        .await?;
+                    update_first_diary_date(txn, user_relation.into(), first_diary.and_then(|d| Some(d.date)))
+                        .await?;
+                }
+
+                diary.delete(txn).await?;
+
+                Ok(())
+            })
+            .await
+            .map_err(|e| e.into())
+    }
 }
 
 async fn update_first_diary_date<T: ConnectionTrait>(
     db: &T,
     user_relation: user_relation::Model,
-    date: NaiveDate,
+    date: Option<NaiveDate>,
 ) -> Result<user_relation::Model, DbErr> {
     let mut user_relation = user_relation.into_active_model();
-    user_relation.first_diary_date = Set(Some(date));
+    user_relation.first_diary_date = Set(date);
     user_relation.updated_at = Set(Utc::now().into());
     user_relation.update(db).await
 }

@@ -9,7 +9,7 @@ use test_helpers::factory::{self, *};
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, user_2, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1, user_2, ..] = factory::get_users_four(&db).await?;
     let first_giving_ticket_date = Utc::now().date_naive();
     let first_receiving_ticket_date = Utc::now().date_naive().checked_sub_days(Days::new(1)).unwrap();
     let first_diary_date = Utc::now().date_naive().checked_sub_days(Days::new(2)).unwrap();

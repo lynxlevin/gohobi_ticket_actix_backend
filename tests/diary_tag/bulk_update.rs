@@ -11,7 +11,7 @@ use crate::utils::{init_app, Connections};
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let tag_0 = factory::diary_tag(user_relation.id)
@@ -93,7 +93,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn ignore_if_other_relation_tag_id_is_passed() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, other_user, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1, other_user, ..] = factory::get_users_four(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let other_relation = factory::user_relation(user_1.id, other_user.id).insert(&db.db).await?;
 
@@ -138,7 +138,7 @@ async fn ignore_if_other_relation_tag_id_is_passed() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn bad_request_on_duplicate_sort_no() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let req_param = BulkUpdateDiaryTagRequest {
@@ -163,7 +163,7 @@ async fn bad_request_on_duplicate_sort_no() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_cases() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [user, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;
