@@ -22,7 +22,8 @@ pub fn diary_routes(cfg: &mut ServiceConfig) {
             .service(crate::diary::create::create_diary_endpoint)
             .service(crate::diary::list::list_diary_endpoint)
             .service(crate::diary::update::update_diary_endpoint)
-            .service(crate::diary::mark_read::mark_diary_read_endpoint),
+            .service(crate::diary::mark_read::mark_diary_read_endpoint)
+            .service(crate::diary::delete::delete_diary_endpoint),
     );
 }
 
