@@ -23,7 +23,7 @@ async fn delete_diary_endpoint(
 ) -> HttpResponse {
     match user {
         Some(user) => match delete_diary(user.into_inner(), &db, path_param.diary_id).await {
-            Ok(diary) => HttpResponse::NoContent().json(diary),
+            Ok(_) => HttpResponse::NoContent().finish(),
             Err(e) => match e {
                 DiaryDeleteError::DiaryNotFound() => response_404(e),
                 DiaryDeleteError::InternalServerError(_) => response_500(e),
