@@ -21,7 +21,7 @@ fn get_client() -> TestRequest {
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
     let wish = factory::wish(&ticket).insert(&db.db).await?;
@@ -78,7 +78,7 @@ mod web_push_message {
         let Connections { app, db, settings } = init_app().await?;
         let mut mock_server = mockito::Server::new_async().await;
 
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
         let wish = factory::wish(&ticket).insert(&db.db).await?;

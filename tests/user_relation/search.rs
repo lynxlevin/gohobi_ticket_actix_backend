@@ -14,7 +14,7 @@ fn get_uri(user_relation_id: UserRelationId) -> String {
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [me, you, user_2, ..] = factory::get_users(&db).await?;
+    let [me, you, user_2, ..] = factory::get_users_four(&db).await?;
     let user_relation = factory::user_relation(me.id, you.id).insert(&db.db).await?;
     let other_relation = factory::user_relation(me.id, user_2.id).insert(&db.db).await?;
     let search_text = "Find me".to_string();
@@ -199,7 +199,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_on_unrelated_relation() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [me, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [me, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;

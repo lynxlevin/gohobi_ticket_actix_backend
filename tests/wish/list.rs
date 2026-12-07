@@ -24,7 +24,7 @@ fn get_client() -> TestRequest {
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let now = Utc::now().fixed_offset();
     let ticket_0 = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
@@ -68,7 +68,7 @@ async fn unauthorized_if_not_logged_in() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_for_other_relation() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, user_2] = factory::get_users(&db).await?;
+    let [user_0, user_1, user_2, ..] = factory::get_users_four(&db).await?;
     let _user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let other_relation = factory::user_relation(user_1.id, user_2.id).insert(&db.db).await?;
     let other_relation_ticket = factory::ticket(user_1.id, other_relation.id).insert(&db.db).await?;
@@ -89,7 +89,7 @@ mod offset_based_pagination {
     #[actix_web::test]
     async fn happy_path() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let ticket_0 = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
         let _wish_0 = factory::wish(&ticket_0).insert(&db.db).await?;
@@ -117,7 +117,7 @@ mod offset_based_pagination {
     #[actix_web::test]
     async fn return_empty_list_if_page_is_too_large() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let ticket_0 = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
         let _wish_0 = factory::wish(&ticket_0).insert(&db.db).await?;
@@ -141,7 +141,7 @@ mod offset_based_pagination {
     #[actix_web::test]
     async fn not_found_for_other_relation() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, user_2] = factory::get_users(&db).await?;
+        let [user_0, user_1, user_2, ..] = factory::get_users_four(&db).await?;
         let _user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let other_relation = factory::user_relation(user_1.id, user_2.id).insert(&db.db).await?;
         let other_relation_ticket = factory::ticket(user_1.id, other_relation.id).insert(&db.db).await?;

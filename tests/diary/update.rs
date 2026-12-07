@@ -21,7 +21,7 @@ enum TagLinkTagId {
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
     let diary = factory::diary(user_relation.id)
         .user_1_status(DiaryStatus::Read)
@@ -59,7 +59,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn assert_user_2_status_changes() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let diaries = create_diaries(
@@ -131,7 +131,7 @@ async fn assert_user_2_status_changes() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn happy_path_change_date_to_oldest() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let today = Utc::now().date_naive();
     let user_relation = factory::user_relation(user_0.id, user_1.id)
         .first_diary_date(Some(today))
@@ -163,7 +163,7 @@ async fn happy_path_change_date_to_oldest() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn happy_path_change_date_of_oldest() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let today = Utc::now().fixed_offset().date_naive();
     let yesterday = today.checked_sub_days(Days::new(1)).unwrap();
     let user_relation = factory::user_relation(user_0.id, user_1.id)
@@ -196,7 +196,7 @@ async fn happy_path_change_date_of_oldest() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_if_incorrect_id() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, other_user, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1, other_user, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(user_1.id, other_user.id).insert(&db.db).await?;
     let other_relation_diary = factory::diary(other_relation.id).insert(&db.db).await?;
 
@@ -255,7 +255,7 @@ mod tags {
     #[actix_web::test]
     async fn assert_tag_update() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let diary = factory::diary(user_relation.id).insert(&db.db).await?;
         let tag_0 = factory::diary_tag(user_relation.id).insert(&db.db).await?;
@@ -296,7 +296,7 @@ mod tags {
     #[actix_web::test]
     async fn non_related_tag_is_ignored() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, other_user, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1, other_user, ..] = factory::get_users_four(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let other_relation = factory::user_relation(user_1.id, other_user.id).insert(&db.db).await?;
         let diary = factory::diary(user_relation.id).insert(&db.db).await?;
@@ -329,7 +329,7 @@ mod tags {
     #[actix_web::test]
     async fn assert_no_duplicate_tag_links() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_0, user_1, ..] = factory::get_users(&db).await?;
+        let [user_0, user_1] = factory::get_users(&db).await?;
         let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
         let diary = factory::diary(user_relation.id).insert(&db.db).await?;
         let tag_0 = factory::diary_tag(user_relation.id).insert(&db.db).await?;

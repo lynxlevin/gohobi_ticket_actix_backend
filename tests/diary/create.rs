@@ -22,7 +22,7 @@ enum TagLinkTagId {
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let entry = "new diary".to_string();
@@ -76,7 +76,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn happy_path_with_tag_ids() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let diary_tag_0 = factory::diary_tag(user_relation.id).insert(&db.db).await?;
@@ -115,7 +115,7 @@ async fn happy_path_with_tag_ids() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn happy_path_when_first_diary() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let today = Utc::now().date_naive();
     let user_relation = factory::user_relation(user_0.id, user_1.id)
         .first_diary_date(Some(today))
@@ -151,7 +151,7 @@ async fn happy_path_when_first_diary() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_if_incorrect_user_relation_id() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, other_user, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1, other_user, ..] = factory::get_users_four(&db).await?;
     let other_relation = factory::user_relation(user_1.id, other_user.id).insert(&db.db).await?;
 
     for (user_relation_id, case) in vec![

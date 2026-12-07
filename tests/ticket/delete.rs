@@ -8,7 +8,7 @@ use test_helpers::factory::{self, *};
 #[actix_web::test]
 async fn happy_path() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let ticket = factory::ticket(user_0.id, user_relation.id).insert(&db.db).await?;
@@ -30,7 +30,7 @@ async fn happy_path() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn forbidden_responses() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, user_1] = factory::get_users(&db).await?;
     let user_relation = factory::user_relation(user_0.id, user_1.id).insert(&db.db).await?;
 
     let receiving_ticket = factory::ticket(user_1.id, user_relation.id).insert(&db.db).await?;
@@ -58,7 +58,7 @@ async fn forbidden_responses() -> Result<(), DbErr> {
 #[actix_web::test]
 async fn not_found_responses() -> Result<(), DbErr> {
     let Connections { app, db, .. } = init_app().await?;
-    let [user_0, other_user_0, other_user_1, ..] = factory::get_users(&db).await?;
+    let [user_0, other_user_0, other_user_1, ..] = factory::get_users_four(&db).await?;
     let other_user_relation = factory::user_relation(other_user_0.id, other_user_1.id)
         .insert(&db.db)
         .await?;
@@ -106,7 +106,7 @@ mod first_ticket_date {
     #[actix_web::test]
     async fn delete_oldest_user_1_giving_ticket_update_to_second_oldest() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_1, user_2, ..] = factory::get_users(&db).await?;
+        let [user_1, user_2] = factory::get_users(&db).await?;
         let today = Utc::now().date_naive();
         let yesterday = today.checked_sub_days(Days::new(1)).unwrap();
         let user_relation = factory::user_relation(user_1.id, user_2.id)
@@ -142,7 +142,7 @@ mod first_ticket_date {
     #[actix_web::test]
     async fn delete_oldest_user_1_giving_ticket_update_to_none() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_1, user_2, ..] = factory::get_users(&db).await?;
+        let [user_1, user_2] = factory::get_users(&db).await?;
         let today = Utc::now().date_naive();
         let user_relation = factory::user_relation(user_1.id, user_2.id)
             .first_user_1_giving_ticket_date(Some(today))
@@ -173,7 +173,7 @@ mod first_ticket_date {
     #[actix_web::test]
     async fn delete_oldest_user_2_giving_ticket_update_to_second_oldest() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_1, user_2, ..] = factory::get_users(&db).await?;
+        let [user_1, user_2] = factory::get_users(&db).await?;
         let today = Utc::now().date_naive();
         let yesterday = today.checked_sub_days(Days::new(1)).unwrap();
         let user_relation = factory::user_relation(user_1.id, user_2.id)
@@ -209,7 +209,7 @@ mod first_ticket_date {
     #[actix_web::test]
     async fn delete_oldest_user_2_giving_ticket_update_to_none() -> Result<(), DbErr> {
         let Connections { app, db, .. } = init_app().await?;
-        let [user_1, user_2, ..] = factory::get_users(&db).await?;
+        let [user_1, user_2] = factory::get_users(&db).await?;
         let today = Utc::now().date_naive();
         let user_relation = factory::user_relation(user_1.id, user_2.id)
             .first_user_2_giving_ticket_date(Some(today))
